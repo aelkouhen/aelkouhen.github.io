@@ -11,6 +11,12 @@ author-avatar: "/assets/img/amine_elkouhen.jpg"
 comments: true
 ---
 
+<div class="voiceover" style="border:1px solid #d0d7de;border-radius:8px;padding:12px 16px;margin:0 0 24px;background:#f6f8fa">
+<strong>Listen to this article</strong> <span style="color:#57606a">(voice-over, about 4 min)</span><br>
+<audio controls preload="none" style="width:100%;margin-top:8px" src="/assets/audio/data-101/data-101-part-1-voiceover.mp3"></audio>
+<small style="color:#57606a">Voice generated from the author's own voice, with his consent.</small>
+</div>
+
 "Data 101" is a series that introduces foundational skills and concepts to help people become data literate. Through this series, you will learn how to collect, store, process, analyze, visualize, and interpret data using various technological and statistical tools. 
 
 At the end of this series, you will acquire the basic analytical skills that are very valuable for managers. Moreover, you will master the technical foundations necessary to build a complete data journey: From acquisition to decision-making. The critical managerial insight of this whole exercise is to imbue in an organization the idea that you want to make decisions based on knowledge, not intuition.

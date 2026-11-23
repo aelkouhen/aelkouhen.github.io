@@ -11,6 +11,12 @@ author-avatar: "/assets/img/amine_elkouhen.jpg"
 comments: true
 ---
 
+<div class="voiceover" style="border:1px solid #d0d7de;border-radius:8px;padding:12px 16px;margin:0 0 24px;background:#f6f8fa">
+<strong>Listen to this article</strong> <span style="color:#57606a">(voice-over, about 4 min)</span><br>
+<audio controls preload="none" style="width:100%;margin-top:8px" src="/assets/audio/data-101/data-101-part-2-voiceover.mp3"></audio>
+<small style="color:#57606a">Voice generated from the author's own voice, with his consent.</small>
+</div>
+
 Data has become a buzzword nowadays, with many companies touting its potential to revolutionize their operations. But beyond the hype, data can provide real value for businesses that leverage it effectively. The most obvious benefit of data is improved decision-making and forecasting capabilities.
 
 While most organizations consider their data as a strategic asset, many of them need to take full advantage of it to get ahead. Organizations cannot unlock Data's full potential without a clear and well-prepared Data Strategy.
