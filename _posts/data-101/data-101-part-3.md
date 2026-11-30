@@ -11,6 +11,12 @@ author-avatar: "/assets/img/amine_elkouhen.jpg"
 comments: true
 ---
 
+<div class="voiceover" style="border:1px solid #d0d7de;border-radius:8px;padding:12px 16px;margin:0 0 24px;background:#f6f8fa">
+<strong>Listen to this article</strong> <span style="color:#57606a">(voice-over, about 6 min)</span><br>
+<audio controls preload="none" style="width:100%;margin-top:8px" src="/assets/audio/data-101/data-101-part-3-voiceover.mp3"></audio>
+<small style="color:#57606a">Voice generated from the author's own voice, with his consent.</small>
+</div>
+
 As I explained in the last posts, data architecture is a pivotal component of any data strategy. So, unsurprisingly, choosing the right data architecture should be a top priority for many organizations. 
 
 Data architectures can be classified based on data velocity. The two most popular velocity-based architectures are Lambda and Kappa. Data architectures can also be classified based on their operational mode or topology. Data Fabric, Data Hub, and Data Mesh are the three main architectures we'll discuss in this classification.
