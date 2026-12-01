@@ -11,6 +11,12 @@ author-avatar: "/assets/img/amine_elkouhen.jpg"
 comments: true
 ---
 
+<div class="voiceover" style="border:1px solid #d0d7de;border-radius:8px;padding:12px 16px;margin:0 0 24px;background:#f6f8fa">
+<strong>Listen to this article</strong> <span style="color:#57606a">(voice-over, about 6 min)</span><br>
+<audio controls preload="none" style="width:100%;margin-top:8px" src="/assets/audio/data-101/data-101-part-4-voiceover.mp3"></audio>
+<small style="color:#57606a">Voice generated from the author's own voice, with his consent.</small>
+</div>
+
 In the last episode, we've seen that successful data strategies require reviewing existing data platforms and analyzing how business users can take advantage of them. In addition, any data strategy requires the right tools and technologies to work as planned. Here, data architecture is pivotal in choosing the right tools and processes that allow you to design an adequate data platform for your organization. 
 
 In this article, I will introduce the concept of the data journey and how raw data increase in value through its multiple stages.
