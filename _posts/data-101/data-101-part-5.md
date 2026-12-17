@@ -9,6 +9,8 @@ tags: [data journey,CDC,data collection,data movement,data ingestion,data contra
 author: "Amine El Kouhen"
 author-avatar: "/assets/img/amine_elkouhen.jpg"
 comments: true
+voiceover: /assets/audio/data-101-part-5-voiceover.mp3
+voiceover-length: "6:38"
 ---
 
 The Data journey or the data value chain describes the different steps in which data goes from its creation to its eventual disposal. The data journey consists of many stages. The main ones are ingestion, storage, processing, analysis, and serving. Each stage has its own set of activities and considerations.
