@@ -57,7 +57,7 @@ ul{padding-left:20px;margin:16px 0 0}li{margin-bottom:10px}
 <li><b>Le petit cadre avec deux croix.</b> Je l'ai lu comme une double prise au-dessus du chevet.</li>
 <li><b>La hauteur de 1,50 m.</b> Je l'ai lue comme celle des portes : 40 + 150 + 70 cm de tiroirs et plinthe donnent bien 260 cm.</li>
 <li><b>Le jeu de pose.</b> Les modules font exactement 398 cm. Mesure le mur en bas, au milieu et en haut, et prévois 1 à 2 cm de jeu avec le menuisier.</li>
-<li><b>Les façades.</b> Des panneaux droits en deux finitions : une couleur unie pour le chevet et les façades choisies, du blanc pour le reste. Choisis la teinte dans le nuancier du menuisier, les couleurs à l'écran sont indicatives.</li>
+<li><b>Les façades.</b> Des panneaux droits : une couleur unie pour le chevet et les façades choisies, une teinte plus soutenue pour les niches (fond, côtés et tablettes), du blanc pour le reste. Choisis la teinte dans le nuancier du menuisier, les couleurs à l'écran sont indicatives.</li>
 <li><b>La fixation.</b> Le pont passe au-dessus des têtes : il doit être ancré au mur et aux colonnes par un professionnel.</li></ul></div>
 </section>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
@@ -132,9 +132,9 @@ function shell(x,y,w,h,d,m='front',b='front'){const t=1.8;box(S,x,y,.2,t,h,d,m);
 function door(x,y,w,h,z,left,kb,m='front'){const g=new THREE.Group();g.position.set(u(left?x:x+w),0,u(z));S.add(g);const o=left?0:-w;box(g,o+.2,y+.2,0,w-.4,h-.4,1.8,m);box(g,left?w-4:-w+3,kb,1.8,1,12,1.6,'brass');mov.push(t=>g.rotation.y=(left?-1:1)*t*1.5)}
 function drawer(x,y,w,h,z,d,out,m='front'){const g=new THREE.Group();S.add(g);box(g,x+.2,y+.2,z,w-.4,h-.4,1.8,m);box(g,x+3,y+3,z-d,w-6,1,d,'wood');box(g,x+3,y+3,z-d,1,h-10,d,'wood');box(g,x+w-4,y+3,z-d,1,h-10,d,'wood');box(g,x+3,y+3,z-d,w-6,h-10,1,'wood');soft(g,x+7,y+4,z-d+5,w-14,h*.4,d-10,'bed',2);box(g,x+w/2-8,y+h/2,z+1.8,16,1,1.6,'brass');mov.push(t=>g.position.z=u(out)*t)}
 mods.forEach((m,i)=>{const x=xs[i],end=i===0||i===6,d=end?pc:pp;
- if(i===3){shell(x,yU,m,20,d,'front','niche');shell(x,yU+20,m,20,d,'front','niche')}
+ if(i===3){shell(x,yU,m,20,d,'niche','niche');shell(x,yU+20,m,20,d,'niche','niche')}
  else{shell(x,yU,m,haut,d);door(x,yU,m,haut,d+.3,i<3?(i!==2):(i===5?false:i!==6),yU+4,end?'tintE':'front')}
- if(!end)shell(x,yN,m,niche,d,'front','niche');
+ if(!end)shell(x,yN,m,niche,d,'niche','niche');
  else{shell(x,bas,m,porte,d);door(x,bas,m/2,porte,d+.3,true,bas+66,'tint');door(x+m/2,bas,m/2,porte,d+.3,false,bas+66,'tint');
   box(S,x+m/2-.9,bas+2,2,1.8,porte-4,d-4,'front');box(S,x+3,bas+136,28,31,2,2,'brass');
   ['bed','soft','teal','gold','plum'].forEach((c,k)=>soft(S,x+5+k*5.6,bas+60-k%2*14,10,4,74+k%2*14,40,c,1.5));
