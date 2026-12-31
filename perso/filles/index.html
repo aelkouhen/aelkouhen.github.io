@@ -10,6 +10,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:Fredoka,"Nunito Sans",sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+h3{font:600 18px Fredoka,"Nunito Sans",sans-serif;margin:0}
 h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:clamp(24px,3vw,32px)}
 p{margin:.5em 0 0;max-width:66ch}
 .w{max-width:1240px;margin:auto;padding:0 max(16px,3vw)}
@@ -28,6 +29,7 @@ button i{display:inline-block;width:16px;height:16px;border-radius:50%;margin-ri
 .scroll{overflow-x:auto;margin-top:16px}
 .scroll svg{display:block;width:100%;min-width:560px;height:auto}
 svg text{font:600 11.5px "Nunito Sans",system-ui,sans-serif;fill:var(--ink)}
+.scroll svg.s{min-width:440px}svg.s text{font-size:8px}
 svg .d{fill:var(--hot);font-weight:700}
 .end{padding-block:44px 60px}
 dl{margin:16px 0 0}dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid #3d1b2b33}
@@ -41,13 +43,19 @@ ul{padding-left:20px;margin:16px 0 0}li{margin-bottom:10px}
 <div id="v"><p id="msg">Chargement de la vue 3D…</p></div>
 <div class="w bar">
 <div role="group" aria-label="Point de vue" id="views"></div>
-<div role="group" aria-label="Affichage"><button id="open" aria-pressed="false">Ouvrir les meubles</button><button id="dims" aria-pressed="true">Cotes</button><button id="zi" aria-label="Zoomer">+</button><button id="zo" aria-label="Dézoomer">−</button></div>
+<div role="group" aria-label="Affichage"><button id="open" aria-pressed="false">Ouvrir les meubles</button><button id="obed" aria-pressed="false">Ouvrir les lits</button><button id="dims" aria-pressed="true">Cotes</button><button id="zi" aria-label="Zoomer">+</button><button id="zo" aria-label="Dézoomer">−</button></div>
 <div role="group" aria-label="Palette" id="pals"></div></div>
 <section class="pl"><div class="w two">
 <div><h2>Le mur de face</h2><div class="scroll"><svg id="el" viewBox="-42 -44 484 346" role="img" aria-label="Élévation cotée du mur du fond"></svg></div></div>
 <div><h2>La pièce vue de dessus</h2><div class="scroll"><svg id="pn" viewBox="-42 -44 494 440" role="img" aria-label="Plan coté de la chambre"></svg></div></div>
 </div></section>
-<section class="w end two">
+<section class="w end"><h2>Les lits coffres</h2>
+<p>Le sommier se relève par le pied, avec le matelas dessus. Deux vérins à gaz le portent et le tiennent ouvert. En dessous, un coffre de toute la longueur du lit, séparé en deux.</p>
+<div class="two" style="margin-top:28px">
+<div><h3>Vue de côté, lit ouvert</h3><div class="scroll"><svg class="s" id="lc" viewBox="-30 -8 318 302" role="img" aria-label="Coupe cotée du lit coffre, fermé et ouvert, sous le pont"></svg></div></div>
+<div><h3>L'intérieur du coffre, vu de dessus</h3><div class="scroll"><svg class="s" id="lp" viewBox="-30 -24 318 140" role="img" aria-label="Plan coté de l'intérieur du coffre"></svg></div><dl id="ld"></dl></div>
+</div></section>
+<section class="w end two" style="padding-top:0">
 <div><h2>Ce que j'ai choisi pour compléter</h2><p>Ces dimensions ne figurent pas sur le croquis.</p><dl id="as"></dl></div>
 <div><h2>À vérifier avant de commander</h2><ul>
 <li><b>Porte et fenêtre.</b> La largeur et la position de la fenêtre sont relevées sur place. Il reste à mesurer sa hauteur, la distance entre le sol et son bas, et les dimensions de la porte.</li>
@@ -56,6 +64,9 @@ ul{padding-left:20px;margin:16px 0 0}li{margin-bottom:10px}
 <li><b>Le sens de la porte.</b> Je l'ai fait ouvrir vers la chambre, contre le mur de gauche. Elle s'arrête à 1,84 m des portes de la colonne ouvertes.</li>
 <li><b>Les interrupteurs.</b> Ils sont à 50 cm du sol, entre les deux lits. Le chevet s'arrête donc à 40 cm et la lampe devient une applique murale, pour les laisser dégagés. Vérifie si les 50 cm sont pris au centre de la plaque ou en bas.</li>
 <li><b>La hauteur de 1,50 m.</b> Je l'ai lue comme celle des portes : 40 + 150 + 70 cm de tiroirs et plinthe donnent bien 260 cm.</li>
+<li><b>Les vérins des lits.</b> Leur force se choisit selon le poids réel du matelas et du sommier : trop faibles, le lit retombe, trop forts, il ferme mal. Choisis donc les matelas avant la quincaillerie.</li>
+<li><b>La sécurité des lits coffres.</b> Demande un mécanisme qui tient ouvert tout seul et freine à la fermeture, sans loquet, et des trous d'aération dans le fond. L'ouverture reste un geste d'adulte tant que les filles sont petites.</li>
+<li><b>Le recul du mécanisme.</b> En se levant, le matelas doit avancer d'environ 13 cm pour ne pas buter contre la tête de lit. Une simple charnière ne suffit pas : il faut une ferrure de lit coffre à ouverture par le pied.</li>
 <li><b>Le jeu de pose.</b> Les modules font exactement 398 cm. Mesure le mur en bas, au milieu et en haut, et prévois 1 à 2 cm de jeu avec le menuisier.</li>
 <li><b>Les façades.</b> Des panneaux droits : une couleur unie pour les deux portes hautes des extrémités, les tiroirs des colonnes et ceux du chevet, une teinte plus soutenue pour les niches (fond, côtés et tablettes), du blanc pour le reste. Choisis la teinte dans le nuancier du menuisier, les couleurs à l'écran sont indicatives.</li>
 <li><b>La fixation.</b> Le pont passe au-dessus des têtes : il doit être ancré au mur et aux colonnes par un professionnel.</li></ul></div>
@@ -68,6 +79,8 @@ ul{padding-left:20px;margin:16px 0 0}li{margin-bottom:10px}
 const L=398,P=352,H=260,mods=[70,50,50,58,50,50,70],xs=[0];mods.forEach(m=>xs.push(xs[xs.length-1]+m));
 const haut=40,niche=30,porte=150,bas=70,pl=6,pc=50,pp=35;
 const yU=H-haut,yN=yU-niche,lit={w:90,l:198,x:[75,233]},ch={w:50,d:40,h:40,x:174},inter=50;
+// lit coffre : socle, dessus du coffre, sommier, matelas, tête, panneaux, angle d'ouverture
+const lc={so:5,co:32,so2:4,ma:16,te:8,pn:1.8,a:40},A=lc.a*Math.PI/180,lm=lit.l-lc.te,ht=lc.co+lc.so2+lc.ma,av=(ht-lc.co+1)*Math.sin(A),hi=lc.co-lc.so-lc.pn,li=lit.w-2*lc.pn,Li=lm-2*lc.pn,ho=lc.co+lm*Math.sin(A)+(ht-lc.co)*Math.cos(A);
 // porte : mur opposé aux meubles, coin gauche du plan ; fenêtre : mur de droite, cotes relevées 90 + 177 + 85, 90 côté meubles
 const po={x:10,w:83,h:204},fe={z:90,w:177,y:95,h:125};
 const $=i=>document.getElementById(i);
@@ -86,7 +99,7 @@ mods.forEach((m,i)=>{const x=xs[i];
  if(i>0&&i<6)s+=R(x,haut,m,niche,N);
  else s+=R(x,haut,m/2,porte,'var(--tint)')+R(x+m/2,haut,m/2,porte,'var(--tint)')+[0,1].map(k=>R(x,190+k*32,m,32,'var(--tintE)')+R(x+m/2-8,203+k*32,16,3,'#3d1b2b')).join('')+R(x,H-pl,m,pl,'#c9a9a4');
  s+=dh(x,x+m,-10,m)});
-lit.x.forEach(x=>{s+=arch(x,H,lit.w,120)+R(x,H-50,lit.w,42,'#fff','rx="6"')+T(x+45,H-25,'Lit 90')});
+lit.x.forEach(x=>{s+=arch(x,H,lit.w,120)+R(x,H-ht,lit.w,ht-lc.co,'#fff','rx="5"')+R(x,H-lc.co,lit.w,lc.co-lc.so,F)+R(x+4,H-lc.so,lit.w-8,lc.so,'#c9a9a4')+R(x+38,H-lc.co-1,14,5,K)+T(x+45,H-14,'Lit coffre 90')});
 s+=R(ch.x,H-ch.h,ch.w,18,'var(--tintC)')+R(ch.x,H-ch.h+18,ch.w,18,'var(--tintC)')+R(ch.x+18,H-ch.h+8,14,3,'#3d1b2b')+R(ch.x+18,H-ch.h+26,14,3,'#3d1b2b');
 s+=R(191,H-inter-4,16,8)+T(199,H-inter-10,'Inter. à '+inter,'d')+T(199,86,'5 niches ouvertes, 2 au-dessus');
 s+=dh(0,L,-28,'398')+dv(0,haut,-10,'40')+dv(haut,190,-10,'150')+dv(190,H,-10,'70')+dv(0,H,-26,'260')+dv(haut,haut+niche,L+22,'30')+dv(haut+niche,H,L+22,'190')+dh(0,70,H+18,'').replace(/<text.*?<\/text>/,'')+T(35,H+33,'Colonne 70','d')+ln(70,H+18,328,H+18)+ln(328,H+14,328,H+22)+T(199,H+33,'258 entre colonnes','d')+dh(328,L,H+18,'').replace(/<text.*?<\/text>/,'')+T(363,H+33,'Colonne 70','d');
@@ -100,6 +113,21 @@ s+=`<rect x="70" y="0" width="258" height="${pc}" fill="${K}" fill-opacity=".18"
 s+=dh(0,L,-22,'398')+dv(0,P,-22,P)+dv(0,198,L+46,'198')+dv(198,P,L+46,(P-198)+' libres')+ln(323,198,L+46,198,'stroke-dasharray="2 3"')+dh(165,233,120,'68')+R(po.x,P-1,po.w,10,'#fffaf8')+`<path d="M${po.x} ${P}v${-po.w}a${po.w} ${po.w} 0 0 1 ${po.w} ${po.w}" fill="none" stroke="#3d1b2b" stroke-dasharray="3 3"/>`+R(po.x,P-po.w,4,po.w)+dh(po.x,po.x+po.w,P+28,'Porte '+po.w)
 +R(L-1,fe.z,10,fe.w,'#bfe0ea')+ln(L+4,fe.z,L+4,fe.z+fe.w)+dv(0,fe.z,L+24,fe.z)+dv(fe.z,fe.z+fe.w,L+24,'Fenêtre '+fe.w)+dv(fe.z+fe.w,P,L+24,P-fe.z-fe.w);
 $('pn').innerHTML=s}
+
+{const n=v=>Math.round(v),Y=v=>H-v,z=lc.te,mat=R(z,Y(ht),lm,lc.ma,'#fff','rx="4"')+R(z+74,Y(ht+1),lm-74,lc.ma-1,B,'rx="4"')+R(z,Y(lc.co+lc.so2),lm,lc.so2,'#d9b48c');
+let s=R(-6,0,6,H,'#e9cfc8')+R(0,0,pc,haut,F)+R(0,haut,pp,niche,N)+T(25,24,'Pont')+T(17.5,59,'Niche');
+s+=R(0,Y(120),z,120,K)+R(z+4,Y(lc.so),lm-8,lc.so,'#c9a9a4')+R(z,Y(lc.co),lm,lc.co-lc.so,F)+R(z+lc.pn,Y(lc.co),Li,hi,'#f3dfcf')+R(z+lm/2-.9,Y(lc.co),1.8,hi,F);
+s+=T(z+lm*.25,Y(16),'Linge, couettes')+T(z+lm*.75,Y(16),'Jouets');
+s+=`<rect x="${z}" y="${Y(ht)}" width="${lm}" height="${ht-lc.co}" rx="4" fill="none" stroke="#3d1b2b" stroke-dasharray="4 3"/>`;
+s+=`<g transform="translate(${av} 0) rotate(${-lc.a} ${z} ${Y(lc.co)})">${mat}</g>`;
+const bx=z+av+52*Math.cos(A),by=lc.co+52*Math.sin(A);s+=`<path d="M95 ${Y(12)}L${bx} ${Y(by)}" stroke="#3d1b2b" stroke-width="3" stroke-linecap="round"/>`+T(103,Y(44),'Vérin');
+s+=ln(-6,H,262,H)+dh(0,lit.l,H+16,lit.l)+dv(Y(ht),H,218,ht)+dv(Y(ho),H,246,n(ho))+ln(160,Y(ho),250,Y(ho),'stroke-dasharray="2 3"')+ln(198,Y(ht),222,Y(ht),'stroke-dasharray="2 3"')+T(160,Y(62),lc.a+'°','d')+dv(haut+niche,H,-14,'190');
+$('lc').innerHTML=s;
+s=R(0,0,lc.te,lit.w,K)+R(z,0,lm,lit.w,F)+R(z+lc.pn,lc.pn,Li,li,'#f3dfcf')+R(z+lm/2-.9,lc.pn,1.8,li,F);
+[4,lit.w-7].forEach(y=>s+=R(60,y,35,3,'#3d1b2b'));
+const c=(Li-1.8)/2;s+=T(z+lm*.25,42,'Compartiment tête')+T(z+lm*.25,53,'saisons, couettes')+T(z+lm*.75,42,'Compartiment pied')+T(z+lm*.75,53,'jouets, tous les jours');
+s+=dh(z+lc.pn,z+lc.pn+c,-8,n(c))+dh(z+lm-lc.pn-c,z+lm-lc.pn,-8,n(c))+dv(lc.pn,lit.w-lc.pn,216,n(li))+dh(z,lit.l,104,lm);$('lp').innerHTML=s;
+$('ld').innerHTML=[['Matelas (l × L × épaisseur)',lit.w+' × '+lm+' × '+lc.ma+' cm'],['Hauteur du couchage',ht+' cm'],['Hauteur utile du coffre',n(hi)+' cm'],['Volume par lit','environ '+Math.round(li*Li*hi/1e4)*10+' litres'],['Hauteur du matelas ouvert',n(ho)+' cm'],['Passage libre au pied',P-lit.l+' cm']].map(a=>`<div><dt>${a[0]}</dt><dd>${a[1]}</dd></div>`).join('')}
 
 /* ---------- 3D ---------- */
 try{
@@ -127,7 +155,7 @@ holed(L,H,L-po.x-po.w,.1,L-po.x,po.h,[L,0,P],Math.PI);
 M.sky=new THREE.MeshBasicMaterial({color:col('#cfe8f2')});M.hall=new THREE.MeshBasicMaterial({color:col('#ead9cf')});
 plane(fe.w+4,fe.h+4,'sky',[L+2,fe.y+fe.h/2,fe.z+fe.w/2],-Math.PI/2);plane(po.w+4,po.h+2,'hall',[po.x+po.w/2,po.h/2,P+3],Math.PI);
 for(let x=18;x<L;x+=18)box(S,x,.02,0,.4,.1,P,'wood').castShadow=false;
-const mov=[];
+const mov=[],movL=[];
 function shell(x,y,w,h,d,m='front',b='front'){const t=1.8;box(S,x,y,.2,t,h,d,m);box(S,x+w-t,y,.2,t,h,d,m);box(S,x+t,y,.2,w-2*t,t,d,m);box(S,x+t,y+h-t,.2,w-2*t,t,d,m);box(S,x+t,y+t,.3,w-2*t,h-2*t,1,b)}
 function door(x,y,w,h,z,left,kb,m='front'){const g=new THREE.Group();g.position.set(u(left?x:x+w),0,u(z));S.add(g);const o=left?0:-w;box(g,o+.2,y+.2,0,w-.4,h-.4,1.8,m);box(g,left?w-4:-w+3,kb,1.8,1,12,1.6,'brass');mov.push(t=>g.rotation.y=(left?-1:1)*t*1.5)}
 function drawer(x,y,w,h,z,d,out,m='front'){const g=new THREE.Group();S.add(g);box(g,x+.2,y+.2,z,w-.4,h-.4,1.8,m);box(g,x+3,y+3,z-d,w-6,1,d,'wood');box(g,x+3,y+3,z-d,1,h-10,d,'wood');box(g,x+w-4,y+3,z-d,1,h-10,d,'wood');box(g,x+3,y+3,z-d,w-6,h-10,1,'wood');soft(g,x+7,y+4,z-d+5,w-14,h*.4,d-10,'bed',2);box(g,x+w/2-8,y+h/2,z+1.8,16,1,1.6,'brass');mov.push(t=>g.position.z=u(out)*t)}
@@ -157,10 +185,22 @@ const g=new THREE.Group();g.position.set(u(po.x),0,u(P-3));g.rotation.y=1.5;S.ad
 box(g,0,1,-4,po.w,po.h-1,4,'front');[[14,85],[112,78]].forEach(([yy,h])=>{box(g,14,yy,0,po.w-28,h,.8,'white');box(g,14,yy,-4.8,po.w-28,h,.8,'white')});[-9,0].forEach(z=>box(g,po.w-16,100,z,11,2,5,'brass'))}
 // lits
 lit.x.forEach((x,i)=>{const w=u(90),h=u(120),s=new THREE.Shape();s.moveTo(0,0);s.lineTo(w,0);s.lineTo(w,h-w/2);s.absarc(w/2,h-w/2,w/2,0,Math.PI,false);s.lineTo(0,0);ext(S,s,x,0,.5,7.5,'soft',0);
- box(S,x+1,8,8,88,20,190,'front');[[4,14],[80,14],[4,188],[80,188]].forEach(([a,b])=>box(S,x+a,0,b,6,8,6,'wood'));
- soft(S,x+1,28,8.5,88,20,189,'white',4);soft(S,x-.5,34,82,91,16.5,116.5,'bed',4);soft(S,x,44,72,90,8,24,'white',3.5);
- const p=soft(S,x+13,45,14,64,42,13,'white',6);p.rotation.x=-.75;p.position.z=u(26);const q=soft(S,x+27,48,34,36,28,10,i?'gold':'soft',5);q.rotation.x=-.65;q.position.z=u(44);
- box(S,x+26,50.6,150,38,1,40,i?'soft':'gold').castShadow=false});
+ const t=lc.pn,z=lc.te,y0=lc.so,hc=lc.co-y0;
+ box(S,x+4,0,z,82,y0,lm-4,'wood');box(S,x,y0,z,t,hc,lm,'front');box(S,x+90-t,y0,z,t,hc,lm,'front');box(S,x+t,y0,z,90-2*t,hc,t,'front');box(S,x+t,y0,lit.l-t,90-2*t,hc,t,'front');box(S,x+t,y0,z+t,li,t,Li,'wood');box(S,x+t,y0+t,z+lm/2-.9,li,hi-1,t,'front');
+ // contenu du coffre
+ const f=y0+t;[[6,'white'],[13,'bed'],[20,'niche']].forEach(([o,m])=>soft(S,x+8,f+o-6,16,72,6.5,36,m,2));soft(S,x+8,f,56,34,18,40,'teal',2);soft(S,x+47,f,56,34,15,40,'gold',2);
+ soft(S,x+7,f,108,36,19,38,i?'gold':'soft',1.5);soft(S,x+47,f,108,36,16,38,'teal',1.5);[[18,166,9,'gold'],[38,176,8,'bed'],[22,184,7,'plum'],[56,164,8,'soft']].forEach(([a,b,q,m])=>ball(S,x+a,f+q,b,q,m));soft(S,x+66,f,154,16,20,34,'plum',1.5);
+ // partie qui se relève : sommier à lattes, matelas, couette, coussins
+ const G=new THREE.Group(),g=new THREE.Group();G.position.set(0,u(lc.co),u(z));g.position.set(0,-u(lc.co),-u(z));G.add(g);S.add(G);const Y=lc.co;
+ [0,85].forEach(a=>box(g,x+a,Y,z+.5,5,4,lm-.5,'wood'));[z+.5,lit.l-5].forEach(b=>box(g,x+5,Y,b,80,4,5,'wood'));for(let k=0;k<13;k++)box(g,x+5,Y+2,z+11+k*13.3,80,1.8,7,'wood');
+ soft(g,x+38,Y-4,lit.l,14,7,1.2,'soft',.5);
+ soft(g,x+1,Y+4,8.5,88,16,189,'white',3.5);soft(g,x-.5,Y+6,82,91,16.5,116.5,'bed',4);soft(g,x,ht-4,72,90,8,24,'white',3.5);
+ const p=soft(g,x+13,ht-3,14,64,42,13,'white',6),q=soft(g,x+27,ht,34,36,28,10,i?'gold':'soft',5);
+ box(g,x+26,ht+2.6,150,38,1,40,i?'soft':'gold').castShadow=false;
+ const ve=[9,81].map(a=>[a,cyl(S,0,0,0,1.1,100,'side')]),up=new THREE.Vector3(0,1,0);
+ movL.push(t=>{const e=t*A;G.rotation.x=-e;G.position.z=u(z+(ht-lc.co+1)*Math.sin(e));
+  p.rotation.x=-.75-.75*t;p.position.z=u(26+34*t);q.rotation.x=-.65-.85*t;q.position.z=u(44+26*t);q.position.y=u(ht+12*t);
+  ve.forEach(([a,m])=>{const s=new THREE.Vector3(u(x+a),u(12),u(95)),n=new THREE.Vector3(u(x+a),u(lc.co-1+52*Math.sin(e)),u(z+52*Math.cos(e))+G.position.z-u(z)),d=n.clone().sub(s);m.position.copy(s).add(n).multiplyScalar(.5);m.scale.y=d.length();m.quaternion.setFromUnitVectors(up,d.normalize())})});movL[i](0)});
 // chevet, lampe, prises, tapis
 shell(ch.x,0,ch.w,ch.h,ch.d-2);drawer(ch.x,2,ch.w,18,ch.d-1.8,32,22,'tintC');drawer(ch.x,20,ch.w,18,ch.d-1.8,32,12,'tintC');
 box(S,196,90,.2,6,12,1.5,'brass');box(S,198,95,1.5,2,2,10,'brass');M.lamp=new THREE.MeshStandardMaterial({color:col('#fff3d8'),emissive:col('#ffcf8a'),emissiveIntensity:.55});cyl(S,199,86,12,9,14,'lamp',5.5);
@@ -175,7 +215,7 @@ function dim(a,b,t){const A=new THREE.Vector3(...a.map(u)),B=new THREE.Vector3(.
  const x=new THREE.CanvasTexture(c);x.encoding=THREE.sRGBEncoding;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:x,depthTest:false}));s.scale.set(.5,.19,1);s.position.copy(A).lerp(B,.5);s.renderOrder=9;D.add(s)}
 dim([0,H+12,pc],[L,H+12,pc],'3,98 m');dim([-10,0,pc],[-10,H,pc],'2,60 m');dim([L+10,2,0],[L+10,2,P],'3,52 m');dim([199,3,198],[199,3,P],'1,54 m');
 // vues : la distance s'adapte à la largeur de l'écran
-const views={'Ensemble':[[3.1,2.3,7.9],[1.99,1.2,1.3]],'De face':[[1.99,1.35,8.3],[1.99,1.34,0]],'De dessus':[[1.99,9,1.8],[1.99,0,1.75]],'Vers la porte':[[2.6,1.7,.5],[.95,1.0,3.5]],'Vers la fenêtre':[[.3,1.75,2.75],[3.98,1.2,1.75]],'Depuis le pied des lits':[[2.35,1.55,3.45],[1.9,1.15,0]]};
+const views={'Ensemble':[[3.1,2.3,7.9],[1.99,1.2,1.3]],'De face':[[1.99,1.35,8.3],[1.99,1.34,0]],'De dessus':[[1.99,9,1.8],[1.99,0,1.75]],'Vers la porte':[[2.6,1.7,.5],[.95,1.0,3.5]],'Vers la fenêtre':[[.3,1.75,2.75],[3.98,1.2,1.75]],'Les lits':[[3.15,2.35,4.9],[1.95,.62,1.05]],'Depuis le pied des lits':[[2.35,1.55,3.45],[1.9,1.15,0]]};
 let dirty=2,cur='Ensemble';const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function go(n){cur=n;const [p,t]=views[n],T=new THREE.Vector3(...t),A=new THREE.Vector3(...p),k=/^(Depuis|Vers)/.test(n)?1:Math.max(1,1.35/cam.aspect);C.maxDistance=30;C.target.copy(T);cam.position.copy(T).add(A.sub(T).multiplyScalar(k));C.update();dirty=2;[...$('views').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===n))}
 $('views').innerHTML=Object.keys(views).map(n=>`<button>${n}</button>`).join('');$('views').onclick=e=>e.target.closest('button')&&go(e.target.textContent);
@@ -188,10 +228,11 @@ function pal(n){for(const k of ['front','wall','soft','bed','niche'])M[k].color.
 $('pals').onclick=e=>{const b=e.target.closest('button');b&&pal(b.dataset.n)};
 const zoom=k=>{cam.position.sub(C.target).multiplyScalar(k).add(C.target);cur='';C.update();dirty=2};$('zi').onclick=()=>zoom(.85);$('zo').onclick=()=>zoom(1.18);
 let o=0,goal=0;$('open').onclick=e=>{goal=1-goal;e.target.setAttribute('aria-pressed',!!goal);e.target.textContent=goal?'Fermer les meubles':'Ouvrir les meubles'};
+let oL=0,gL=0;$('obed').onclick=e=>{gL=1-gL;e.target.setAttribute('aria-pressed',!!gL);e.target.textContent=gL?'Fermer les lits':'Ouvrir les lits'};
 $('dims').onclick=e=>{D.visible=!D.visible;e.target.setAttribute('aria-pressed',D.visible);dirty=2};
 const ro=new ResizeObserver(()=>{const w=V.clientWidth,h=V.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();cur?go(cur):dirty=2});ro.observe(V);
 pal('Rose poudré');go('Ensemble');
-(function f(){requestAnimationFrame(f);if(o!==goal){o=calm?goal:o+Math.sign(goal-o)*Math.min(.03,Math.abs(goal-o));const t=o*o*(3-2*o);mov.forEach(m=>m(t));dirty=2}if(dirty>0){dirty--;r.render(S,cam)}})();
+(function f(){requestAnimationFrame(f);const pas=(a,b)=>calm?b:a+Math.sign(b-a)*Math.min(.03,Math.abs(b-a)),li=a=>a*a*(3-2*a);if(o!==goal){o=pas(o,goal);mov.forEach(m=>m(li(o)));dirty=2}if(oL!==gL){oL=pas(oL,gL);movL.forEach(m=>m(li(oL)));dirty=2}if(dirty>0){dirty--;r.render(S,cam)}})();
 }catch(e){console.error(e);const p=$('msg')||$('v').appendChild(document.createElement('p'));p.textContent="La vue 3D n'a pas pu s'afficher dans ce navigateur. Les plans cotés sont juste en dessous."}
 }
 </script></body></html>
