@@ -11,6 +11,12 @@ author-avatar: "/assets/img/amine_elkouhen.jpg"
 comments: true
 ---
 
+<div class="voiceover" style="border:1px solid #d0d7de;border-radius:8px;padding:12px 16px;margin:0 0 24px;background:#f6f8fa">
+<strong>Listen to this article</strong> <span style="color:#57606a">(voice-over, about 7 min)</span><br>
+<audio controls preload="none" style="width:100%;margin-top:8px" src="/assets/audio/data-101/data-101-part-8-voiceover.mp3"></audio>
+<small style="color:#57606a">Voice generated from the author's own voice, with his consent.</small>
+</div>
+
 You’ve reached the last stage of the data journey - serving data for downstream use cases. Now that the data has been ingested, stored, and processed into coherent and valuable structures, it’s time to get value from your data. 
 
 Data serving is the most exciting part of the data lifecycle. This is where the magic happens: The serving stage is about data in action. But what is a productive use of data? To answer this question, you need to consider two things: what’s the use case, and who’s the user? 
@@ -34,7 +40,7 @@ Business analytics leverages both historical and present data to formulate strat
 1.  **_Descriptive Analysis_**: This analysis answers the "What happened?" question. The descriptive analysis provides an understanding of what has occurred in the past. It consists of summarizing data to describe what is happening in the dataset, using aggregation functions (i.e., counts, averages, frequencies...) It does not attempt to explain why things happened or determine any cause-and-effect relationships; its purpose is simply to give a concise overview.
 2.  **_Exploratory Data Analysis_** (EDA): focuses on exploring and understanding a dataset by using visualizations like histograms, box plots, scatterplots, etc., to uncover patterns and relationships between variables that may not be immediately obvious from looking at summary statistics alone. 
 3.  **_Diagnostic Analysis_**: This analysis answers the "Why did it happen?" question. The diagnostic analysis aims to uncover the root cause behind an observed phenomenon. Through this type of analysis, you can identify and respond to anomalies in your data. When running diagnostic analysis, you might employ several different techniques, such as probability, regression, filtering, and time-series analysis.
-4.  **_Inferential Analysis_**: Inferential analysis is a statistical technique that uses data from a small sample to make inferences about the larger population. It relies on the central limit theorem, which states that given enough samples of random variables, their distribution will tend toward normal. It can estimate parameters in the underlying population with an associated uncertainty or standard deviation measure. To ensure accuracy, it is important for your sampling scheme to accurately represent the target population so as not to introduce bias into your results.
+4.  **_Inferential Analysis_**: Inferential analysis is a statistical technique that uses data from a small sample to make inferences about the larger population. It often relies on the central limit theorem, which states that when samples are large enough, the distribution of their averages tends toward a normal distribution, even if the data itself is not normally distributed. It can estimate parameters in the underlying population with an associated uncertainty or standard deviation measure. To ensure accuracy, it is important for your sampling scheme to accurately represent the target population so as not to introduce bias into your results.
 5.  **_Predictive Analysis_**: This analysis answers the "What is likely to happen in the future?" question. Predictive Analysis uses statistical techniques like regression models and machine learning algorithms to predict future events or outcomes based on past (historical) or current patterns and trends in the analyzed dataset. This allows organizations to plan ahead and make informed decisions based on their forecasts; for example, if sales are predicted to go down during summer months due to seasonality factors, they may choose to launch promotional campaigns or adjust spending accordingly. It can also help identify potential risks associated with certain decisions or actions an organization takes before they happen so that appropriate measures can be taken proactively rather than reactively after something has already gone wrong.   
 6.  **_Prescriptive Analysis_**: This analysis answers the "What is the best course of action?" question. The prescriptive analysis takes the predictive analysis one step further by recommending how best to act upon those predictions. It looks at what has happened, why, and what might happen to determine what should be done next. By combining insights gained through the other kinds of analyses (listed above) with advanced modeling methods such as artificial intelligence (AI) and optimization algorithms, prescriptive analysis helps organizations make better-informed decisions about their operations while minimizing risk exposure.
 
@@ -81,7 +87,7 @@ But to be aligned with the current state of the art, the main role of data engin
 
 Multiple databases can play the role of feature stores. A feature store is a centralized repository specifically designed for managing, storing, and sharing the features used in machine learning models. In machine learning, features are the input variables or predictors used to train models to make predictions or classifications. The feature store enables data scientists and engineers to store, discover, share, and reuse features across different models and applications, improving collaboration and productivity. In addition, it aims to reduce the operational burden for ML engineers by maintaining feature history and versions, supporting feature sharing among teams, and providing basic operational and orchestration capabilities, such as backfilling.
 
-Another way to serve data for machine learning is through vector databases. A vector database is a type of feature store that holds data in the form of vectors or mathematical representations of data points. Machine Learning algorithms enable this transformation of unstructured data into numeric representations (vectors) that capture meaning and context, benefiting from advances in natural language processing and computer vision. 
+Another way to serve data for machine learning is through vector databases. Unlike a feature store, which manages the input features of models, a vector database stores data in the form of vectors, or mathematical representations of data points, and searches them by similarity. Machine Learning algorithms enable this transformation of unstructured data into numeric representations (vectors) that capture meaning and context, benefiting from advances in natural language processing and computer vision. 
 
 ![](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjJ4w-mxssK7mIbkkIjrFhmKargiWNCs4-G-akokCMSIM8_5o1cZUwBWqFpQgyYR6huyzhO8Mdw10dJDj1syXuC-nvkiR1SLsbLVgenAwr6JIX788tROb8dV5WY9pAtGZokVYyNfVoKwAAW1cktIFN8aP7RyIjHKUEbtPyPNJivQazuq4Hu9F2blbxa){: .mx-auto.d-block :} *Vector databases.*{:style="display:block; margin-left:auto; margin-right:auto; text-align: center"} 
 
@@ -96,6 +102,16 @@ Vector Similarity Search (VSS) is a key feature of a vector database. It is the 
 The semantic layer acts as a bridge between the data sources and the end-users, allowing them to interact with the data using a common business vocabulary rather than having to understand the technical details of the data. Furthermore, it translates business concepts and terminology into queries that can be executed against the data sources, providing a consistent and intuitive user experience. 
 
 The semantic layer typically includes data models, business rules, calculations, and metadata that describe the data and its relationships. It may also include security and access controls, which allow administrators to manage user permissions and data access. The most common form of semantic layers is data marts, but you can also use materialized views and federated queries as a semantic layer.
+
+## Newer Ways to Serve Data
+
+The methods above are still the most common, but three others have become part of the serving stage. They respond to new expectations: sharing data without duplicating it, answering many users in real time, and serving users that are not people.
+
+* **Data sharing**: Instead of exporting files, you give another team or another company access to a live table. The data stays in the provider's storage, and the consumers query it with their own tools. Everyone reads the same version, and there is no copy to refresh or to lose track of. The provider decides which tables, or which parts of them, are visible, and can revoke the access at any time. Open protocols such as [Delta Sharing](https://github.com/delta-io/delta-sharing) make this possible between different platforms.
+* **Real-time analytics databases**: Data warehouses are designed for a limited number of complex queries. Embedded analytics needs the opposite: simple queries, sent by thousands of users at once, on data that has just arrived, with an answer in less than a second. Databases such as ClickHouse, Apache Druid, and Apache Pinot are built for this. They ingest streams continuously, store the data in columns, and prepare indexes or aggregates in advance. In return, they add another system to operate, and they are usually less suited to large joins than a data warehouse.
+* **AI agents**: The newest user of your data is not a person. An AI agent takes a question in plain language, decides which data it needs, and calls your data as a tool, often several times before it answers. Standards such as the [Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro) (MCP) describe how an agent discovers and uses these tools, so you don't have to build a new integration for each application. An agent needs the same things as any other user, only more strictly. It needs clear definitions, because it can't guess which "revenue" you mean; this is where the semantic layer helps. It needs limited access, preferably read-only and restricted to what the person asking is allowed to see. And it needs fresh data, because a wrong answer written with confidence is hard to notice.
+
+![](/assets/img/data-serving-newer-methods.png){: .mx-auto.d-block :} *Newer ways to serve data.*{:style="display:block; margin-left:auto; margin-right:auto; text-align: center"} 
 
 ## Reverse ETL
 
@@ -129,6 +145,9 @@ Now that we’ve taken a journey through the data journey, you know how to desig
 
 * Reis, J. and Housley, M. Fundamentals of data engineering: Plan and build robust data systems. O’Reilly Media (2022).
 * Dehghani, Z. Data Mesh: Delivering Data-Driven Value at Scale. O’Reilly Media (2022).
+* ["Delta Sharing: An Open Protocol for Secure Data Sharing"](https://github.com/delta-io/delta-sharing), Delta Lake project.
+* ["Apache Pinot Documentation"](https://docs.pinot.apache.org/), Apache Software Foundation.
+* ["What is the Model Context Protocol (MCP)?"](https://modelcontextprotocol.io/docs/getting-started/intro), MCP documentation.
   
 ----------
 

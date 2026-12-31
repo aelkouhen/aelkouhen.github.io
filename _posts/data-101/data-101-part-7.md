@@ -321,7 +321,7 @@ There are also additional normal forms beyond 3NF, such as the Boyce-Codd Normal
 
 ![](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEilDO6SlVod89xg8eQwvzgUOBZ6S89Ug4OQiUMonTxYEO9719IsiXYKJ9jm2fZNMm1n6rpokrB9m4VxrWRIHpJvHAb8GTgF3ji3nkHIahUi_lMEM4zPmy1D4v1t3B3x5byv46OFEh_T5zAqW5y84zg01xBGJsXt0iwLou11hxShCch4WdTlsuICbDTT){: .mx-auto.d-block :} *Normal forms.*{:style="display:block; margin-left:auto; margin-right:auto; text-align: center"}  
 
-When describing data modeling for data lakes or data warehouses, you should assume that the raw data takes many forms (e.g., structured and semistructured). Still, the output is a structured data model of rows and columns. However, several approaches to data modeling can be used in these environments. You’ll likely encounter the following famous methods: Kimball, Inmon, and Data Vault.
+When describing data modeling for data lakes or data warehouses, you should assume that the raw data takes many forms (e.g., structured and semistructured). Still, the output is a structured data model of rows and columns. However, several approaches to data modeling can be used in these environments. You’ll likely encounter the following famous methods: Kimball, Inmon, and Data Vault. Newer methods, such as one big table, anchor modeling, and the activity schema, have appeared since, and you'll see them at the end of this section.
 
 In practice, some of these techniques can be combined. For example, some data teams start with Data Vault and then add a Kimball star schema alongside it.
 
@@ -349,15 +349,15 @@ In Kimball’s approach, data is modeled with two general types of tables: facts
 
 *   **Fact tables** contain factual, quantitative, and event-related data. The data in a fact table is immutable because facts relate to events. Therefore, fact tables don’t change and are append-only. Fact tables are typically narrow and long, meaning they don't have many columns but many rows representing events. Fact tables should be at the finest grain possible.
 *   **Dimension tables** provide the reference data, attributes, and relational context for the events stored in fact tables. Dimension tables are smaller than fact tables, typically wide and short, and take an opposite shape. When joined to a fact table, dimensions can describe the events’ what, where, and when. Dimensions are denormalized<sup>1</sup>, with the possibility of duplicate data (allowed in the Kimball data model).
-*   **Slowly changing dimensions (SCD)** refers to specific kinds of dimension tables typically used to track changes in dimensions over time. There exist seven types of SCD:
+*   **Slowly changing dimensions (SCD)** refers to specific kinds of dimension tables typically used to track changes in dimensions over time. There are eight types of SCD, numbered from 0 to 7:
     -   **Type 0**: This type of SCD doesn't track changes to a dimension at all. In other words, the dimension is treated as static, and the data never changes. This is useful when the dimension is a constant and doesn't change over time.
     -   **SCD Type 1**: This approach overwrites the existing data with the new data. In other words, the dimension record is updated in place with the new information, and the old data is lost. This method is useful when historical data isn't important or when the data volume is small.
     -   **SCD Type 2**: This type of SCD creates a new record every time a change is made to a dimension. In other words, the historical data is preserved by adding a new row to the table with a new primary key value. Each record has a start and end date, so you can track the changes over time. This method is useful when historical data is important, and you need to be able to analyze the changes over time.
     -   **SCD Type 3**: This approach adds a new column to an existing record to track a change in a dimension. In other words, the old value is preserved in the original column, while the new value is stored in a new column. This method is useful when you need to track only a few changes to a dimension over time.
-    -   **SCD Type 4**: Overwrite existing dimension records, just like SCD Type 1. However, we simultaneously maintain a history table to keep track of these changes. This method is useful when the dimension table is large, and storing historical data in the same table could cause performance issues.
-    -   **SCD Type 5**: This approach combines the Type 1 and Type 2 SCDs. In other words, it updates the existing record with the new data, but it also creates a new record to track the history. This method is useful when you need to keep both current and historical data and you also need to track changes over time.
-    -   **SCD Type 6**: This type of SCD combines Type 2 and Type 3 SCDs. In other words, it stores the history of changes in separate columns, similar to Type 3 SCD, but it also creates a new record for each change, similar to Type 2 SCD. This method is useful when you need to track specific changes to a dimension over time while preserving the old and new data.
-    -   **SCD Type 7** is a relatively new approach to Slowly Changing Dimensions and is sometimes called the "Hybrid SCD." It combines the Type 1 and Type 2 SCDs with the addition of a "Current Flag" column in the dimension table. The "Current Flag" column indicates which row represents the current version of the dimension. This flag is set to "Y" for the current version and "N" for all other historical versions. This method provides a balance between preserving historical data (like Type 2 SCD) and maintaining simplicity (like Type 1 SCD). It also simplifies querying for the current and historical versions of the dimension and reduces the number of joins required to access the data.
+    -   **SCD Type 4**: This approach moves the attributes that change often into a separate table, called a mini-dimension, and the fact table points to both the main dimension and the mini-dimension. This method is useful when the dimension table is large and a few of its attributes change so frequently that adding a new row each time would cause performance issues. The name is also used for another design, in which the dimension keeps only the current values and a separate history table records the changes.
+    -   **SCD Type 5**: This approach combines the Type 4 and Type 1 SCDs (4 + 1 = 5). It keeps the mini-dimension of Type 4, and adds to the main dimension a reference to the current mini-dimension row, which is overwritten at each change, like in Type 1. This method is useful when you want to access the current values directly from the dimension, without going through the fact table.
+    -   **SCD Type 6**: This approach combines the Type 1, Type 2, and Type 3 SCDs (1 + 2 + 3 = 6). A new row is created for each change, as in Type 2, and an additional column holds the current value, as in Type 3. This column is overwritten in all the rows of the same record, as in Type 1. This method is useful when you need to analyze facts with either the value at the time of the event or the current value.
+    -   **SCD Type 7**: This approach offers the same two views as Type 6, but with two keys in the fact table instead of an additional column. The first key points to the dimension row that was valid at the time of the event (Type 2), and the second one, a durable key that never changes, points to the current row (Type 1). This method is useful when the dimension has many attributes, and duplicating each of them in a "current" column would be impractical.
 *   **Star schema** represents the data model of the business. Unlike highly normalized approaches to data modeling, the star schema is a fact table surrounded by the necessary dimensions. This results in fewer joins than other data models, which speeds up query performance. Another advantage of a star schema is it’s arguably more accessible for business users to understand and use.
 
 ![](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhZW-_MgDF8MPg5gqxJNmUud0EpVgzhexCPUGrpc0dbzzVO2UochMLKdHf1Svyu9VacfeeNTzlbTcQp3brfkHNc5G2cNYtbJ-Pyoa6te4JCOfoRDazD9m72AgyZxtDOpePgYDWo6qfOGRAVj8AF6yWBbtb-VqYp5kLHDMd9Sd8-1lGp1rb4pGE64y5b){: .mx-auto.d-block :} *Star Schema.*{:style="display:block; margin-left:auto; margin-right:auto; text-align: center"}  
@@ -365,6 +365,14 @@ In Kimball’s approach, data is modeled with two general types of tables: facts
 Because a star schema has one fact table, sometimes you’ll have multiple star schemas that address different business facts. For example, sales, marketing, and purchasing can have their own star schema fed upstream from the granular data in the data warehouse. This allows each department to have a unique and optimized data structure for its specific needs. 
 
 You should strive to reduce the number of dimensions whenever possible since this reference data can potentially be reused among different fact tables. A dimension that is reused across multiple star schemas, thus sharing the same fields is called a conformed dimension. A conformed dimension allows you to combine multiple fact tables across multiple star schemas.
+
+#### Snowflake schema
+
+The snowflake schema is an extension of the star schema (not to be confused with the company of the same name). Here, the dimensions are normalized: each one is split into smaller tables that follow its hierarchy. For example, the customer dimension points to a city table, and the city table points to a country table. The fact table stays in the middle, and the branches around it give the model its snowflake shape.
+
+This reduces duplication, since the name of a country is stored only once, and an update happens in one place. The price is more joins to answer the same question, and a model that is harder for business users to read. The information is the same in both cases, so Kimball's advice is to stay with the star and keep the dimensions flat in most cases.
+
+![](/assets/img/data-snowflake-schema.png){: .mx-auto.d-block :} *Snowflake Schema.*{:style="display:block; margin-left:auto; margin-right:auto; text-align: center"}  
 
 ### Data vault
 
@@ -389,6 +397,18 @@ A Data Vault model consists of three main tables: hubs, links, and satellites. I
 Other types of Data Vault tables exist, including point-in-time (PIT) and bridge tables. However, I won’t cover these here since my goal is to simply give you an overview of the Data Vault’s power.
 
 Unlike other data modeling techniques we’ve discussed, the business logic is created and interpreted in a Data Vault when the data from these tables are queried. Please be aware that the Data Vault model can be used with other data modeling techniques. For example, it’s not unusual for a Data Vault to be the landing zone for analytical data. After that, it’s separately modeled in a data warehouse, commonly using a star schema. The Data Vault model also can be adapted for NoSQL and streaming data sources. 
+
+### Newer modeling methods
+
+Inmon, Kimball, and Data Vault are still the foundation, but cheap storage, columnar engines, and event data have led to other methods. You'll come across these three.
+
+*   **One big table (OBT)**: The facts and their dimensions are joined in advance and stored in a single wide table. Queries no longer need joins, which makes them simple to write and often faster on a columnar data warehouse. In return, the table takes more space, and when an attribute changes, every row that repeats it must be updated. That's why one big table is often built on top of a star schema, as a serving layer for a specific dashboard or model, rather than instead of it.
+*   **Anchor modeling**: Created by Lars Rönnbäck, Olle Regardt, and their co-authors, this method pushes normalization further than the Data Vault, up to the sixth normal form (6NF). An anchor represents an entity, such as a customer, and holds only its identifier. Each attribute (name, city, email...) has its own table, with its own history if needed. Ties connect the anchors, and knots hold small sets of shared values, such as a status. When the business changes, you add tables without modifying the existing ones. The price is a very large number of tables, which users usually query through views.
+*   **Activity schema**: Created by Ahmed Elsamadisi, this method models the business as a stream of activities. Instead of one table per concept, a single time-series table records who did what and when: a customer signed up, viewed a product, placed an order, paid, or returned an item. Every row has the same structure, with an entity, an activity, a timestamp, and a few descriptive features. It works well for analyzing customer journeys. However, each question must be expressed as a relationship between activities, which is a different way of thinking for teams used to facts and dimensions.
+
+![](/assets/img/data-modeling-newer-methods.png){: .mx-auto.d-block :} *Newer modeling methods.*{:style="display:block; margin-left:auto; margin-right:auto; text-align: center"}  
+
+These methods don't replace the previous ones, and they can be combined. For example, you can keep the history in a Data Vault, serve it as star schemas, and build one big table for the dashboard that needs the fastest answers.
 
 ## 5 - Data Lineage
 
@@ -452,6 +472,10 @@ As we head into the data journey's serving stage (in the next post), it's import
 *   Daniel Linstedt and Michael Olschimke, Building a Scalable Data Warehouse with Data Vault 2.0 (Morgan Kaufmann).
 *   ["Data Vault 2.0 Modeling Basics"](https://www.vertabelo.com/blog/data-vault-series-data-vault-2-0-modeling-basics/), Kent Graziano (Snowflake).
 *   ["Data Warehouse: The Choice of Inmon versus Kimball"](https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.715.9705&rep=rep1&type=pdf), Ian Abramson.
+*   ["Snowflaked Dimensions"](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/snowflake-dimension/), Kimball Group.
+*   ["Star Schema vs. OBT"](https://www.fivetran.com/blog/star-schema-vs-obt), Fivetran Blog.
+*   ["Anchor Modeling: Agile Information Modeling in Evolving Data Environments"](https://www.anchormodeling.com/wp-content/uploads/2011/05/Anchor-Modeling.pdf), Lars Rönnbäck, Olle Regardt, Maria Bergholtz, Paul Johannesson, and Petia Wohed (2010).
+*   ["Activity Schema"](https://github.com/ActivitySchema/ActivitySchema), Ahmed Elsamadisi.
 *   ["What is Data Lineage?"](https://www.imperva.com/learn/data-security/data-lineage), Imperva Blog.
 *   ["Introduction to Secure Data Sharing"](https://docs.snowflake.com/en/user-guide/data-sharing-intro.html), Snowflake docs.
 *   ["Qu'est-ce que Data as a Service (DaaS) ?"](https://www.tibco.com/fr/reference-center/what-is-data-as-a-service-daas), Tibco.

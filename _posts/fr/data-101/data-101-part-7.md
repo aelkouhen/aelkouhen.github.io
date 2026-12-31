@@ -290,7 +290,7 @@ Il existe également des formes normales supplémentaires au-delà de la 3NF :
 
 ![](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEilDO6SlVod89xg8eQwvzgUOBZ6S89Ug4OQiUMonTxYEO9719IsiXYKJ9jm2fZNMm1n6rpokrB9m4VxrWRIHpJvHAb8GTgF3ji3nkHIahUi_lMEM4zPmy1D4v1t3B3x5byv46OFEh_T5zAqW5y84zg01xBGJsXt0iwLou11hxShCch4WdTlsuICbDTT){: .mx-auto.d-block :} *Formes normales.*{:style="display:block; margin-left:auto; margin-right:auto; text-align: center"}  
 
-Lors de la description de la modélisation des données pour les data lakes ou les data warehouses, vous devez supposer que les données brutes prennent de nombreuses formes (par ex., structurées et semi-structurées). Vous rencontrerez probablement les méthodes célèbres suivantes : Kimball, Inmon et Data Vault.
+Lors de la description de la modélisation des données pour les data lakes ou les data warehouses, vous devez supposer que les données brutes prennent de nombreuses formes (par ex., structurées et semi-structurées). Vous rencontrerez probablement les méthodes célèbres suivantes : Kimball, Inmon et Data Vault. Des méthodes plus récentes, comme l'OBT (one big table), l'anchor modeling et l'activity schema, sont apparues depuis ; vous les verrez à la fin de cette section.
 
 ### Modélisation des données d'Inmon
 
@@ -314,18 +314,26 @@ Dans l'approche de Kimball, les données sont modélisées avec deux types gén�
 
 *   **Les tables de faits** contiennent des données factuelles, quantitatives et liées aux événements. Les données dans une table de faits sont immuables car les faits se rapportent à des événements. Les tables de faits doivent être au grain le plus fin possible.
 *   **Les tables de dimensions** fournissent les données de référence, les attributs et le contexte relationnel pour les événements stockés dans les tables de faits. Les dimensions sont dénormalisées<sup>1</sup>, avec la possibilité de données dupliquées.
-*   **Les dimensions à évolution lente (SCD)** désignent des types spécifiques de tables de dimensions généralement utilisées pour suivre les changements dans les dimensions au fil du temps. Il existe sept types de SCD :
+*   **Les dimensions à évolution lente (SCD)** désignent des types spécifiques de tables de dimensions généralement utilisées pour suivre les changements dans les dimensions au fil du temps. Il existe huit types de SCD, numérotés de 0 à 7 :
     -   **Type 0** : ce type de SCD ne suit pas les changements d'une dimension du tout.
     -   **SCD Type 1** : cette approche écrase les données existantes par les nouvelles données.
     -   **SCD Type 2** : ce type crée un nouvel enregistrement à chaque modification d'une dimension.
     -   **SCD Type 3** : cette approche ajoute une nouvelle colonne à un enregistrement existant pour suivre un changement dans une dimension.
-    -   **SCD Type 4** : écrase les enregistrements de dimension existants, comme le SCD Type 1, mais maintient simultanément une table historique.
-    -   **SCD Type 5** : cette approche combine les SCD de type 1 et de type 2.
-    -   **SCD Type 6** : ce type combine les SCD de type 2 et de type 3.
-    -   **SCD Type 7** : une approche relativement nouvelle qui combine les SCD de type 1 et de type 2 avec l'ajout d'une colonne « Indicateur courant » dans la table de dimensions.
+    -   **SCD Type 4** : déplace les attributs qui changent souvent dans une table séparée, appelée mini-dimension ; la table de faits pointe vers la dimension principale et vers la mini-dimension. Le même nom désigne aussi une autre approche, où la dimension ne garde que les valeurs actuelles et où une table historique enregistre les changements.
+    -   **SCD Type 5** : cette approche combine les SCD de type 4 et de type 1 (4 + 1 = 5). Elle garde la mini-dimension du type 4 et ajoute à la dimension principale une référence vers la ligne actuelle de la mini-dimension, écrasée à chaque changement, comme dans le type 1.
+    -   **SCD Type 6** : ce type combine les SCD de type 1, de type 2 et de type 3 (1 + 2 + 3 = 6). Chaque changement crée une nouvelle ligne (type 2), et une colonne supplémentaire contient la valeur actuelle (type 3), écrasée dans toutes les lignes du même enregistrement (type 1).
+    -   **SCD Type 7** : cette approche offre les deux mêmes vues que le type 6, mais avec deux clés dans la table de faits : l'une pointe vers la ligne de dimension valide au moment de l'événement (type 2), et l'autre, une clé durable qui ne change jamais, pointe vers la ligne actuelle (type 1).
 *   **Le schéma en étoile** représente le modèle de données de l'activité. Contrairement aux approches fortement normalisées, le schéma en étoile est une table de faits entourée des dimensions nécessaires, résultant en moins de jointures et améliorant les performances des requêtes.
 
 ![](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhZW-_MgDF8MPg5gqxJNmUud0EpVgzhexCPUGrpc0dbzzVO2UochMLKdHf1Svyu9VacfeeNTzlbTcQp3brfkHNc5G2cNYtbJ-Pyoa6te4JCOfoRDazD9m72AgyZxtDOpePgYDWo6qfOGRAVj8AF6yWBbtb-VqYp5kLHDMd9Sd8-1lGp1rb4pGE64y5b){: .mx-auto.d-block :} *Schéma en étoile.*{:style="display:block; margin-left:auto; margin-right:auto; text-align: center"}  
+
+#### Schéma en flocon de neige
+
+Le schéma en flocon de neige (*snowflake schema*) est une extension du schéma en étoile (à ne pas confondre avec l'entreprise Snowflake). Ici, les dimensions sont normalisées : chacune est découpée en tables plus petites qui suivent sa hiérarchie. Par exemple, la dimension client pointe vers une table des villes, et la table des villes pointe vers une table des pays. La table de faits reste au centre, et les branches qui l'entourent donnent au modèle sa forme de flocon.
+
+Cela réduit la duplication, puisque le nom d'un pays n'est stocké qu'une seule fois, et une mise à jour se fait à un seul endroit. En contrepartie, il faut plus de jointures pour répondre à la même question, et le modèle est plus difficile à lire pour les utilisateurs métier. L'information est la même dans les deux cas : le conseil de Kimball est donc de garder l'étoile et des dimensions à plat dans la plupart des cas.
+
+![](/assets/img/data-snowflake-schema.png){: .mx-auto.d-block :} *Schéma en flocon de neige.*{:style="display:block; margin-left:auto; margin-right:auto; text-align: center"}  
 
 ### Data Vault
 
@@ -348,6 +356,18 @@ Un modèle Data Vault est composé de trois tables principales : les hubs, les l
 ![](https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgmkQNbqP3kcmhvfSBX-stoxuMXeXrqQuuBG-coGYssTnTX_Eie-skbH8-UDm0hOrXI88ZXYtYfX5gA59_2Dr6NsNhNPLfiUtwWpLS24Ws3bc8UmR-zSU33cR9WEEyGZZ4jLJJ1xuD9gQn2CmFg2Iox2bYrGKG50PDo6xtkQnb5aSvDxYKpMi4onCuU){: .mx-auto.d-block :} *Exemple d'un modèle Data Vault.*{:style="display:block; margin-left:auto; margin-right:auto; text-align: center"}  
 
 Contrairement aux autres techniques de modélisation des données, la logique métier est créée et interprétée dans un Data Vault lorsque les données de ces tables sont interrogées. Le modèle Data Vault peut également être utilisé avec d'autres techniques de modélisation des données. Par exemple, il n'est pas rare qu'un Data Vault soit la zone d'atterrissage pour les données analytiques, puis modélisé séparément dans un data warehouse, généralement en utilisant un schéma en étoile.
+
+### Méthodes de modélisation plus récentes
+
+Inmon, Kimball et Data Vault restent les fondations, mais le stockage bon marché, les moteurs en colonnes et les données d'événements ont fait émerger d'autres méthodes. Voici les trois que vous rencontrerez.
+
+*   **One big table (OBT)** : les faits et leurs dimensions sont joints à l'avance et stockés dans une seule table large. Les requêtes n'ont plus besoin de jointures : elles sont simples à écrire et souvent plus rapides sur un data warehouse en colonnes. En contrepartie, la table prend plus de place et, lorsqu'un attribut change, toutes les lignes qui le répètent doivent être mises à jour. C'est pourquoi l'OBT est souvent construite au-dessus d'un schéma en étoile, comme couche de service pour un tableau de bord ou un modèle précis, plutôt qu'à sa place.
+*   **Anchor modeling** : créée par Lars Rönnbäck, Olle Regardt et leurs coauteurs, cette méthode pousse la normalisation plus loin que le Data Vault, jusqu'à la sixième forme normale (6NF). Une ancre représente une entité, comme un client, et ne contient que son identifiant. Chaque attribut (nom, ville, e-mail...) a sa propre table, avec son propre historique si nécessaire. Des liens (*ties*) relient les ancres, et des nœuds (*knots*) contiennent de petits ensembles de valeurs partagées, comme un statut. Lorsque l'activité évolue, vous ajoutez des tables sans modifier celles qui existent. En contrepartie, le nombre de tables est très élevé, et les utilisateurs passent généralement par des vues pour les interroger.
+*   **Activity schema** : créée par Ahmed Elsamadisi, cette méthode modélise l'activité de l'entreprise comme un flux d'événements. Au lieu d'une table par concept, une seule table de séries temporelles enregistre qui a fait quoi et quand : un client s'est inscrit, a consulté un produit, a passé une commande, a payé ou a retourné un article. Toutes les lignes ont la même structure : une entité, une activité, un horodatage et quelques attributs descriptifs. Elle convient bien à l'analyse des parcours clients. En revanche, chaque question doit être formulée comme une relation entre des activités, ce qui change les habitudes des équipes qui travaillent avec des faits et des dimensions.
+
+![](/assets/img/data-modeling-newer-methods.png){: .mx-auto.d-block :} *Méthodes de modélisation plus récentes.*{:style="display:block; margin-left:auto; margin-right:auto; text-align: center"}  
+
+Ces méthodes ne remplacent pas les précédentes, et elles peuvent être combinées. Par exemple, vous pouvez conserver l'historique dans un Data Vault, le servir sous forme de schémas en étoile, et construire une OBT pour le tableau de bord qui a besoin des réponses les plus rapides.
 
 ## 5 - Lignée des données
 
@@ -402,6 +422,10 @@ Dans cet article, nous avons vu plus de détails sur le traitement des données 
 *   Daniel Linstedt and Michael Olschimke, Building a Scalable Data Warehouse with Data Vault 2.0 (Morgan Kaufmann).
 *   ["Data Vault 2.0 Modeling Basics"](https://www.vertabelo.com/blog/data-vault-series-data-vault-2-0-modeling-basics/), Kent Graziano (Snowflake).
 *   ["Data Warehouse: The Choice of Inmon versus Kimball"](https://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.715.9705&rep=rep1&type=pdf), Ian Abramson.
+*   ["Snowflaked Dimensions"](https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/snowflake-dimension/), Kimball Group.
+*   ["Star Schema vs. OBT"](https://www.fivetran.com/blog/star-schema-vs-obt), Fivetran Blog.
+*   ["Anchor Modeling: Agile Information Modeling in Evolving Data Environments"](https://www.anchormodeling.com/wp-content/uploads/2011/05/Anchor-Modeling.pdf), Lars Rönnbäck, Olle Regardt, Maria Bergholtz, Paul Johannesson, and Petia Wohed (2010).
+*   ["Activity Schema"](https://github.com/ActivitySchema/ActivitySchema), Ahmed Elsamadisi.
 *   ["What is Data Lineage?"](https://www.imperva.com/learn/data-security/data-lineage), Imperva Blog.
 *   ["Introduction to Secure Data Sharing"](https://docs.snowflake.com/en/user-guide/data-sharing-intro.html), Snowflake docs.
 *   ["Qu'est-ce que Data as a Service (DaaS) ?"](https://www.tibco.com/fr/reference-center/what-is-data-as-a-service-daas), Tibco.
