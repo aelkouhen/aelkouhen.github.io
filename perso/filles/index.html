@@ -55,7 +55,7 @@ ul{padding-left:20px;margin:16px 0 0}li{margin-bottom:10px}
 <li><b>La profondeur de la pièce.</b> Les cotes du mur de la fenêtre donnent 90 + 177 + 85 = 352 cm, contre 350 sur le premier croquis. J'ai retenu 352.</li>
 <li><b>La fenêtre et la colonne de droite.</b> La fenêtre commence à 90 cm du mur des meubles. Avec une colonne de 50 cm, les portes ouvertes s'arrêtent à 85 cm : il reste 5 cm de marge. Un store remplace le rideau, qui gênerait ces portes. La porte haute de 70 cm passe au-dessus de la fenêtre seulement si celle-ci s'arrête à 2,20 m du sol.</li>
 <li><b>Le sens de la porte.</b> Je l'ai fait ouvrir vers la chambre, contre le mur de gauche. Elle s'arrête à 1,84 m des portes de la colonne ouvertes.</li>
-<li><b>Le petit cadre avec deux croix.</b> Je l'ai lu comme une double prise au-dessus du chevet.</li>
+<li><b>Les interrupteurs.</b> Ils sont à 50 cm du sol, entre les deux lits. Le chevet s'arrête donc à 40 cm et la lampe devient une applique murale, pour les laisser dégagés. Vérifie si les 50 cm sont pris au centre de la plaque ou en bas.</li>
 <li><b>La hauteur de 1,50 m.</b> Je l'ai lue comme celle des portes : 40 + 150 + 70 cm de tiroirs et plinthe donnent bien 260 cm.</li>
 <li><b>Le jeu de pose.</b> Les modules font exactement 398 cm. Mesure le mur en bas, au milieu et en haut, et prévois 1 à 2 cm de jeu avec le menuisier.</li>
 <li><b>Les façades.</b> Des panneaux droits : une couleur unie pour le chevet et les façades choisies, une teinte plus soutenue pour les niches (fond, côtés et tablettes), du blanc pour le reste. Choisis la teinte dans le nuancier du menuisier, les couleurs à l'écran sont indicatives.</li>
@@ -68,11 +68,11 @@ ul{padding-left:20px;margin:16px 0 0}li{margin-bottom:10px}
 // Toutes les cotes en cm : source unique pour la 3D, l'élévation et le plan
 const L=398,P=352,H=260,mods=[70,50,50,58,50,50,70],xs=[0];mods.forEach(m=>xs.push(xs[xs.length-1]+m));
 const haut=40,niche=30,porte=150,bas=70,pl=6,pc=50,pp=35;
-const yU=H-haut,yN=yU-niche,lit={w:90,l:198,x:[75,233]},ch={w:50,d:40,h:50,x:174};
+const yU=H-haut,yN=yU-niche,lit={w:90,l:198,x:[75,233]},ch={w:50,d:40,h:40,x:174},inter=50;
 // porte : mur opposé aux meubles, coin gauche du plan ; fenêtre : mur de droite, cotes relevées 90 + 177 + 85, 90 côté meubles
 const po={x:10,w:83,h:204},fe={z:90,w:177,y:95,h:125};
 const $=i=>document.getElementById(i);
-$('as').innerHTML=[['Profondeur des colonnes',pc],['Profondeur du pont',pc],['Profondeur des niches (en retrait)',pp],['Hauteur des niches',niche],['Dessous des niches',yN],['Lits, tête comprise',lit.w+' × '+lit.l],['Chevet (l × p × h)',[ch.w,ch.d,ch.h].join(' × ')],['Porte (l × h)',po.w+' × '+po.h],['Porte, distance au coin',po.x],['Fenêtre, hauteur',fe.h],['Fenêtre, hauteur d\'allège',fe.y]].map(a=>`<div><dt>${a[0]}</dt><dd>${a[1]} cm</dd></div>`).join('');
+$('as').innerHTML=[['Profondeur des colonnes',pc],['Profondeur du pont',pc],['Profondeur des 5 niches du bas (en retrait)',pp],['Hauteur des niches',niche],['Dessous des niches',yN],['Lits, tête comprise',lit.w+' × '+lit.l],['Chevet (l × p × h)',[ch.w,ch.d,ch.h].join(' × ')],['Porte (l × h)',po.w+' × '+po.h],['Porte, distance au coin',po.x],['Fenêtre, hauteur',fe.h],['Fenêtre, hauteur d\'allège',fe.y]].map(a=>`<div><dt>${a[0]}</dt><dd>${a[1]} cm</dd></div>`).join('');
 
 /* ---------- 2D ---------- */
 const R=(x,y,w,h,f='#fff',e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="#3d1b2b" stroke-width="1.2" ${e}/>`;
@@ -88,8 +88,8 @@ mods.forEach((m,i)=>{const x=xs[i];
  else s+=R(x,haut,m/2,porte,'var(--tint)')+R(x+m/2,haut,m/2,porte,'var(--tint)')+[0,1].map(k=>R(x,190+k*32,m,32,'var(--tintE)')+R(x+m/2-8,203+k*32,16,3,'#3d1b2b')).join('')+R(x,H-pl,m,pl,'#c9a9a4');
  s+=dh(x,x+m,-10,m)});
 lit.x.forEach(x=>{s+=arch(x,H,lit.w,120)+R(x,H-50,lit.w,42,'#fff','rx="6"')+T(x+45,H-25,'Lit 90')});
-s+=R(ch.x,H-ch.h,ch.w,22,'var(--tintC)')+R(ch.x,H-ch.h+22,ch.w,22,'var(--tintC)')+R(ch.x+18,H-41,14,3,'#3d1b2b')+R(ch.x+18,H-19,14,3,'#3d1b2b');
-s+=R(191,H-78,16,9)+T(199,H-84,'Prises')+T(199,86,'5 niches ouvertes, 2 au-dessus');
+s+=R(ch.x,H-ch.h,ch.w,18,'var(--tintC)')+R(ch.x,H-ch.h+18,ch.w,18,'var(--tintC)')+R(ch.x+18,H-ch.h+8,14,3,'#3d1b2b')+R(ch.x+18,H-ch.h+26,14,3,'#3d1b2b');
+s+=R(191,H-inter-4,16,8)+T(199,H-inter-10,'Inter. à '+inter,'d')+T(199,86,'5 niches ouvertes, 2 au-dessus');
 s+=dh(0,L,-28,'398')+dv(0,haut,-10,'40')+dv(haut,190,-10,'150')+dv(190,H,-10,'70')+dv(0,H,-26,'260')+dv(haut,haut+niche,L+22,'30')+dv(haut+niche,H,L+22,'190')+dh(0,70,H+18,'').replace(/<text.*?<\/text>/,'')+T(35,H+33,'Colonne 70','d')+ln(70,H+18,328,H+18)+ln(328,H+14,328,H+22)+T(199,H+33,'258 entre colonnes','d')+dh(328,L,H+18,'').replace(/<text.*?<\/text>/,'')+T(363,H+33,'Colonne 70','d');
 $('el').innerHTML=s}
 {let s=R(-8,-8,L+16,P+16,'#3d1b2b')+R(0,0,L,P,'#f7ebe3');
@@ -132,7 +132,7 @@ const mov=[];
 function shell(x,y,w,h,d,m='front',b='front'){const t=1.8;box(S,x,y,.2,t,h,d,m);box(S,x+w-t,y,.2,t,h,d,m);box(S,x+t,y,.2,w-2*t,t,d,m);box(S,x+t,y+h-t,.2,w-2*t,t,d,m);box(S,x+t,y+t,.3,w-2*t,h-2*t,1,b)}
 function door(x,y,w,h,z,left,kb,m='front'){const g=new THREE.Group();g.position.set(u(left?x:x+w),0,u(z));S.add(g);const o=left?0:-w;box(g,o+.2,y+.2,0,w-.4,h-.4,1.8,m);box(g,left?w-4:-w+3,kb,1.8,1,12,1.6,'brass');mov.push(t=>g.rotation.y=(left?-1:1)*t*1.5)}
 function drawer(x,y,w,h,z,d,out,m='front'){const g=new THREE.Group();S.add(g);box(g,x+.2,y+.2,z,w-.4,h-.4,1.8,m);box(g,x+3,y+3,z-d,w-6,1,d,'wood');box(g,x+3,y+3,z-d,1,h-10,d,'wood');box(g,x+w-4,y+3,z-d,1,h-10,d,'wood');box(g,x+3,y+3,z-d,w-6,h-10,1,'wood');soft(g,x+7,y+4,z-d+5,w-14,h*.4,d-10,'bed',2);box(g,x+w/2-8,y+h/2,z+1.8,16,1,1.6,'brass');mov.push(t=>g.position.z=u(out)*t)}
-mods.forEach((m,i)=>{const x=xs[i],end=i===0||i===6,d=i===3?pp:pc;
+mods.forEach((m,i)=>{const x=xs[i],end=i===0||i===6,d=pc;
  if(i===3){shell(x,yU,m,20,d,'niche','niche');shell(x,yU+20,m,20,d,'niche','niche')}
  else{shell(x,yU,m,haut,d);door(x,yU,m,haut,d+.3,i<3?(i!==2):(i===5?false:i!==6),yU+4,end?'tintE':'front')}
  if(!end)shell(x,yN,m,niche,pp,'niche','niche');
@@ -163,10 +163,10 @@ lit.x.forEach((x,i)=>{const w=u(90),h=u(120),s=new THREE.Shape();s.moveTo(0,0);s
  const p=soft(S,x+13,45,14,64,42,13,'white',6);p.rotation.x=-.75;p.position.z=u(26);const q=soft(S,x+27,48,34,36,28,10,i?'gold':'soft',5);q.rotation.x=-.65;q.position.z=u(44);
  box(S,x+26,50.6,150,38,1,40,i?'soft':'gold').castShadow=false});
 // chevet, lampe, prises, tapis
-shell(ch.x,0,ch.w,ch.h,ch.d-2);drawer(ch.x,2,ch.w,23,ch.d-1.8,32,22,'tintC');drawer(ch.x,25,ch.w,23,ch.d-1.8,32,12,'tintC');
-cyl(S,199,50,20,7,2,'brass');cyl(S,199,52,20,1,14,'brass');M.lamp=new THREE.MeshStandardMaterial({color:col('#fff3d8'),emissive:col('#ffcf8a'),emissiveIntensity:.55});cyl(S,199,64,20,12,15,'lamp',7);
-const pt=new THREE.PointLight(0xffc98a,.45,2.6,2);pt.position.set(1.99,.95,.45);S.add(pt);
-[191,200].forEach(x=>{soft(S,x,88,.2,8,8,1.6,'white',.5);cyl(S,x+4,92,1.9,2.3,.4,'side').rotation.x=Math.PI/2});
+shell(ch.x,0,ch.w,ch.h,ch.d-2);drawer(ch.x,2,ch.w,18,ch.d-1.8,32,22,'tintC');drawer(ch.x,20,ch.w,18,ch.d-1.8,32,12,'tintC');
+box(S,196,90,.2,6,12,1.5,'brass');box(S,198,95,1.5,2,2,10,'brass');M.lamp=new THREE.MeshStandardMaterial({color:col('#fff3d8'),emissive:col('#ffcf8a'),emissiveIntensity:.55});cyl(S,199,86,12,9,14,'lamp',5.5);
+const pt=new THREE.PointLight(0xffc98a,.45,2.6,2);pt.position.set(1.99,.92,.4);S.add(pt);
+[191,200].forEach(x=>{soft(S,x,inter-4,.2,8,8,1.6,'white',.5);cyl(S,x+4,inter,1.9,2.3,.4,'side').rotation.x=Math.PI/2});
 const rg=cyl(S,199,.1,265,50,1.2,'rug');rg.scale.x=2.3;rg.castShadow=false;const r2=cyl(S,199,.3,265,43,1.2,'bed');r2.scale.x=2.4;r2.castShadow=false;
 // cotes
 const D=new THREE.Group();S.add(D);
