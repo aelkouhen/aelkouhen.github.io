@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap">
 <style>
-:root{--tint:#eeb0ae;--tintC:#eeb0ae;--tintE:#fdf3ef;--front:#fdf3ef;--niche:#dd9a97;--soft:#c9647c;--bed:#eeb0ae;color-scheme:light;--bg:#f6d9d5;--ink:#3d1b2b;--hot:#b8265a;--pap:#fffaf8}
+:root{--tint:#fdf3ef;--tintC:#eeb0ae;--tintE:#eeb0ae;--front:#fdf3ef;--niche:#dd9a97;--soft:#c9647c;--bed:#eeb0ae;color-scheme:light;--bg:#f6d9d5;--ink:#3d1b2b;--hot:#b8265a;--pap:#fffaf8}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:Fredoka,"Nunito Sans",sans-serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
@@ -42,7 +42,6 @@ ul{padding-left:20px;margin:16px 0 0}li{margin-bottom:10px}
 <div class="w bar">
 <div role="group" aria-label="Point de vue" id="views"></div>
 <div role="group" aria-label="Affichage"><button id="open" aria-pressed="false">Ouvrir les meubles</button><button id="dims" aria-pressed="true">Cotes</button><button id="zi" aria-label="Zoomer">+</button><button id="zo" aria-label="Dézoomer">−</button></div>
-<div role="group" aria-label="Portes en couleur" id="ou"><span>Portes en couleur :</span><button data-o="ext">Extrémités et tiroirs</button><button data-o="col">Colonnes</button><button data-o="non">Aucune</button></div>
 <div role="group" aria-label="Palette" id="pals"></div></div>
 <section class="pl"><div class="w two">
 <div><h2>Le mur de face</h2><div class="scroll"><svg id="el" viewBox="-42 -44 484 346" role="img" aria-label="Élévation cotée du mur du fond"></svg></div></div>
@@ -58,7 +57,7 @@ ul{padding-left:20px;margin:16px 0 0}li{margin-bottom:10px}
 <li><b>Les interrupteurs.</b> Ils sont à 50 cm du sol, entre les deux lits. Le chevet s'arrête donc à 40 cm et la lampe devient une applique murale, pour les laisser dégagés. Vérifie si les 50 cm sont pris au centre de la plaque ou en bas.</li>
 <li><b>La hauteur de 1,50 m.</b> Je l'ai lue comme celle des portes : 40 + 150 + 70 cm de tiroirs et plinthe donnent bien 260 cm.</li>
 <li><b>Le jeu de pose.</b> Les modules font exactement 398 cm. Mesure le mur en bas, au milieu et en haut, et prévois 1 à 2 cm de jeu avec le menuisier.</li>
-<li><b>Les façades.</b> Des panneaux droits : une couleur unie pour le chevet et les façades choisies, une teinte plus soutenue pour les niches (fond, côtés et tablettes), du blanc pour le reste. Choisis la teinte dans le nuancier du menuisier, les couleurs à l'écran sont indicatives.</li>
+<li><b>Les façades.</b> Des panneaux droits : une couleur unie pour les deux portes hautes des extrémités, les tiroirs des colonnes et ceux du chevet, une teinte plus soutenue pour les niches (fond, côtés et tablettes), du blanc pour le reste. Choisis la teinte dans le nuancier du menuisier, les couleurs à l'écran sont indicatives.</li>
 <li><b>La fixation.</b> Le pont passe au-dessus des têtes : il doit être ancré au mur et aux colonnes par un professionnel.</li></ul></div>
 </section>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
@@ -182,9 +181,9 @@ function go(n){cur=n;const [p,t]=views[n],T=new THREE.Vector3(...t),A=new THREE.
 $('views').innerHTML=Object.keys(views).map(n=>`<button>${n}</button>`).join('');$('views').onclick=e=>e.target.closest('button')&&go(e.target.textContent);
 C.addEventListener('change',()=>dirty=2);C.addEventListener('start',()=>{cur='';[...$('views').children].forEach(b=>b.setAttribute('aria-pressed',false))});
 $('pals').innerHTML=Object.entries(pals).map(([n,p])=>`<button data-n="${n}"><i style="background:${p.dot}"></i>${n}</button>`).join('');
-let pn,ou='ext';
-function tint(){const p=pals[pn],e=document.documentElement.style;[['tint',ou==='col'],['tintC',ou!=='non'],['tintE',ou==='ext']].forEach(([k,on])=>{const c=on?p.bed:p.front;M[k].color.copy(col(c));e.setProperty('--'+k,c)});dirty=2;[...$('ou').querySelectorAll('button')].forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===ou))}
-$('ou').onclick=e=>{const b=e.target.closest('button');if(b){ou=b.dataset.o;tint()}};
+let pn;
+// couleur sur les portes hautes des extrémités, les tiroirs des colonnes et le chevet
+function tint(){const p=pals[pn],e=document.documentElement.style;[['tint',p.front],['tintC',p.bed],['tintE',p.bed]].forEach(([k,c])=>{M[k].color.copy(col(c));e.setProperty('--'+k,c)});dirty=2}
 function pal(n){for(const k of ['front','wall','soft','bed','niche'])M[k].color.copy(col(pals[n][k])),document.documentElement.style.setProperty('--'+k,pals[n][k]);pn=n;tint();dirty=2;[...$('pals').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===n))}
 $('pals').onclick=e=>{const b=e.target.closest('button');b&&pal(b.dataset.n)};
 const zoom=k=>{cam.position.sub(C.target).multiplyScalar(k).add(C.target);cur='';C.update();dirty=2};$('zi').onclick=()=>zoom(.85);$('zo').onclick=()=>zoom(1.18);
