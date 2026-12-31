@@ -47,7 +47,7 @@ dd{margin:0;font-weight:700;text-align:right}ul{padding-left:20px;margin:16px 0 
 <li><b>Le miroir.</b> Il est en pied, dans cet espace de 50 cm : on peut se tenir devant, et l'interrupteur à droite reste accessible.</li>
 <li><b>Les prises.</b> Celle du mur de droite se retrouve derrière le caisson : il faut une découpe et un passe-câble dans le plateau. Celle du mur de la fenêtre reste accessible au-dessus du banc.</li>
 <li><b>Les battants de la fenêtre.</b> S'ils s'ouvrent vers l'intérieur, ils passent au-dessus du plateau. Évite un écran haut juste devant.</li>
-<li><b>Le chevet.</b> J'ai laissé le chevet actuel à côté du lit. Les tiroirs de droite s'ouvrent vers la chaise pour ne pas le toucher.</li>
+<li><b>Le chevet.</b> J'ai laissé le chevet actuel à côté du lit. Les tiroirs de droite s'ouvrent vers la place assise pour ne pas le toucher.</li>
 <li><b>Le bois.</b> Donne au menuisier la référence du panneau des placards, ou un échantillon. La couleur à l'écran dépend de la lumière de la photo.</li></ul></div></section>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -80,7 +80,6 @@ const flare=`M${bu.x+4} 0V${bu.d-10}q0 10 10 10H${L-cd.w-bu.r-2}a${bu.r} ${bu.r}
  s+=R(mi.x,0,mi.w,2.5,'#7fa9b0')+T(25,20,'Miroir');
  s+=R(ba.x,0,ba.w,ba.d,'#d98f78','rx="2"')+T(ba.x+ba.w/2,26,'Banc 125 × 45');
  s+=`<path d="${flare}" fill="${W}" stroke="#2e231c"/>`+R(cg.x+1,1,cg.w,cg.d-2,'none','stroke-dasharray="3 3"')+R(L-cd.w,1,cd.w-1,cd.d,'none','stroke-dasharray="3 3"')+T(cg.x+cg.w/2,24,'3 tiroirs','c')+T(L-cd.w/2,24,'3 tiroirs','c')+T(262,50,'Bureau 165 × 60','c');
- s+=`<circle cx="258" cy="82" r="21" fill="#e9dfcf" stroke="#2e231c"/>`+T(258,85,'Chaise');
  s+=R(L-cv.d,cv.z,cv.d,cv.w,V)+T(L-cv.d/2,cv.z+24,'Chevet','c')+R(L-lit.l,lit.z,lit.l,lit.w,'#fff','rx="5"')+R(L-6,lit.z-6,6,lit.w+12,V)+[0,1].map(k=>R(L-52,lit.z+12+k*78,38,66,'#f0b7a0','rx="8"')).join('')+T(L-120,lit.z+88,'Lit actuel');
  s+=dh(0,L,-27,'340')+dv(0,lit.z,L+30,lit.z)+dv(0,bu.ret,L+18,bu.ret)+dv(bu.d,lit.z,190,lit.z-bu.d)+dh(0,ba.x,62,ba.x)+dv(0,ba.d,ba.x+14,ba.d);
  $('pn').innerHTML=s}
@@ -129,7 +128,7 @@ const grp=(x,z,ry=0)=>{const g=new THREE.Group();g.position.set(u(x),0,u(z));g.r
 // caisson gauche
 box(S,cg.x+2,0,1,cg.w-4,6,cg.d-5,'plinthe');[cg.x,cg.x+cg.w-1.8].forEach(x=>box(S,x,6,.5,1.8,65,cg.d-2.6,'bois'));box(S,cg.x,6,.5,cg.w,1.8,cg.d-3,'inter');
 {const g=grp(cg.x,cg.d);[0,1,2].forEach(k=>tiroir(g,0,6+k*65/3,cg.w,65/3,48,[34,24,14][k],['bleu','lin','ocre'][k]))}
-// caisson droit : tiroirs tournés vers la chaise
+// caisson droit : tiroirs tournés vers la place assise
 {const x=L-cd.w;box(S,x+4,0,1,cd.w-5,6,cd.d-3,'plinthe');box(S,x,6,cd.d-1.8,cd.w-.3,65,1.8,'bois');box(S,x,6,.5,1.8,65,cd.z-.5,'bois');box(S,x+2,6,cd.z-1.8,cd.w-3,65,1.8,'bois');box(S,x+2,6,1,cd.w-3,1.8,cd.d-3,'inter');
  const g=grp(x,cd.z,-Math.PI/2),w=cd.d-cd.z-1.8;[0,1,2].forEach(k=>tiroir(g,0,6+k*65/3,w,65/3,33,[24,17,10][k],['corail','ocre','lin'][k]))}
 // plateau
@@ -141,8 +140,6 @@ cyl(S,326,75,12,3.5,.5,'noir');const hb=75;
 cyl(S,192,hb,18,8,1.5,'noir');cyl(S,192,hb,18,.8,38,'noir');cyl(S,196,hb+34,22,9,10,'noir',4);
 box(S,240,hb,26,34,1.4,23,'gris');{const e=box(grp(240,26),0,0,-1,34,21,1,'noir');e.parent.position.y=u(hb+1.4);e.parent.rotation.x=-.25}
 ['corail','bleu','ocre','vert','lin'].forEach((m,k)=>box(S,300+k*3.6,hb,5,3.2,19+(k*5)%6,15,m));cyl(S,328,hb,60,5,9,'blanc',6);[[0,0,8],[3,-2,6],[-3,2,6]].forEach(([a,b,q],i)=>{const p=new THREE.Mesh(new THREE.SphereGeometry(u(q),18,14),M.vert);p.position.set(u(328+a),u(hb+14+i*2),u(60+b));p.castShadow=true;S.add(p)});
-// chaise
-{const g=grp(258,84,.25);soft(g,-21,42,-20,42,7,40,'lin',3);const b=soft(g,-20,56,16,40,30,6,'lin',2.8);b.rotation.x=.1;[[-17,-16],[17,-16],[-17,17],[17,17]].forEach(([x,z])=>cyl(g,x,0,z,1.2,43,'noir'));[-14,14].forEach(x=>cyl(g,x,44,19,1,16,'noir'))}
 // miroir
 box(S,mi.x,mi.y,.2,mi.w,mi.h,1.6,'bois');box(S,mi.x+2.5,mi.y+2.5,1.2,mi.w-5,mi.h-5,.8,'glace');
 // lit et chevet existants
