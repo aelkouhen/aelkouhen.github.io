@@ -42,7 +42,7 @@ ul{padding-left:20px;margin:16px 0 0}li{margin-bottom:10px}
 <div class="w bar">
 <div role="group" aria-label="Point de vue" id="views"></div>
 <div role="group" aria-label="Affichage"><button id="open" aria-pressed="false">Ouvrir les meubles</button><button id="dims" aria-pressed="true">Cotes</button><button id="zi" aria-label="Zoomer">+</button><button id="zo" aria-label="Dézoomer">−</button></div>
-<div role="group" aria-label="Portes en couleur" id="ou"><span>Portes en couleur :</span><button data-o="col">Colonnes</button><button data-o="ext">Extrémités et tiroirs</button><button data-o="non">Aucune</button></div>
+<div role="group" aria-label="Portes en couleur" id="ou"><span>Portes en couleur :</span><button data-o="ext">Extrémités et tiroirs</button><button data-o="col">Colonnes</button><button data-o="non">Aucune</button></div>
 <div role="group" aria-label="Palette" id="pals"></div></div>
 <section class="pl"><div class="w two">
 <div><h2>Le mur de face</h2><div class="scroll"><svg id="el" viewBox="-42 -44 484 346" role="img" aria-label="Élévation cotée du mur du fond"></svg></div></div>
@@ -53,8 +53,8 @@ ul{padding-left:20px;margin:16px 0 0}li{margin-bottom:10px}
 <div><h2>À vérifier avant de commander</h2><ul>
 <li><b>Porte et fenêtre.</b> La largeur et la position de la fenêtre sont relevées sur place. Il reste à mesurer sa hauteur, la distance entre le sol et son bas, et les dimensions de la porte.</li>
 <li><b>La profondeur de la pièce.</b> Les cotes du mur de la fenêtre donnent 90 + 177 + 85 = 352 cm, contre 350 sur le premier croquis. J'ai retenu 352.</li>
-<li><b>La fenêtre et la colonne de droite.</b> La fenêtre commence à 90 cm du mur des meubles. Avec une colonne de 55 cm, les portes ouvertes arrivent juste au bord, sans marge. Un store remplace le rideau, qui gênerait ces portes. La porte haute de 70 cm passe au-dessus de la fenêtre seulement si celle-ci s'arrête à 2,20 m du sol.</li>
-<li><b>Le sens de la porte.</b> Je l'ai fait ouvrir vers la chambre, contre le mur de gauche. Elle s'arrête à 1,79 m des portes de la colonne ouvertes.</li>
+<li><b>La fenêtre et la colonne de droite.</b> La fenêtre commence à 90 cm du mur des meubles. Avec une colonne de 50 cm, les portes ouvertes s'arrêtent à 85 cm : il reste 5 cm de marge. Un store remplace le rideau, qui gênerait ces portes. La porte haute de 70 cm passe au-dessus de la fenêtre seulement si celle-ci s'arrête à 2,20 m du sol.</li>
+<li><b>Le sens de la porte.</b> Je l'ai fait ouvrir vers la chambre, contre le mur de gauche. Elle s'arrête à 1,84 m des portes de la colonne ouvertes.</li>
 <li><b>Le petit cadre avec deux croix.</b> Je l'ai lu comme une double prise au-dessus du chevet.</li>
 <li><b>La hauteur de 1,50 m.</b> Je l'ai lue comme celle des portes : 40 + 150 + 70 cm de tiroirs et plinthe donnent bien 260 cm.</li>
 <li><b>Le jeu de pose.</b> Les modules font exactement 398 cm. Mesure le mur en bas, au milieu et en haut, et prévois 1 à 2 cm de jeu avec le menuisier.</li>
@@ -67,12 +67,12 @@ ul{padding-left:20px;margin:16px 0 0}li{margin-bottom:10px}
 {
 // Toutes les cotes en cm : source unique pour la 3D, l'élévation et le plan
 const L=398,P=352,H=260,mods=[70,50,50,58,50,50,70],xs=[0];mods.forEach(m=>xs.push(xs[xs.length-1]+m));
-const haut=40,niche=30,porte=150,bas=70,pl=6,pc=55,pp=35;
+const haut=40,niche=30,porte=150,bas=70,pl=6,pc=50,pp=35;
 const yU=H-haut,yN=yU-niche,lit={w:90,l:198,x:[75,233]},ch={w:50,d:40,h:50,x:174};
 // porte : mur opposé aux meubles, coin gauche du plan ; fenêtre : mur de droite, cotes relevées 90 + 177 + 85, 90 côté meubles
 const po={x:10,w:83,h:204},fe={z:90,w:177,y:95,h:125};
 const $=i=>document.getElementById(i);
-$('as').innerHTML=[['Profondeur des colonnes',pc],['Profondeur du pont',pp],['Hauteur des niches',niche],['Dessous du pont',yN],['Lits, tête comprise',lit.w+' × '+lit.l],['Chevet (l × p × h)',[ch.w,ch.d,ch.h].join(' × ')],['Porte (l × h)',po.w+' × '+po.h],['Porte, distance au coin',po.x],['Fenêtre, hauteur',fe.h],['Fenêtre, hauteur d\'allège',fe.y]].map(a=>`<div><dt>${a[0]}</dt><dd>${a[1]} cm</dd></div>`).join('');
+$('as').innerHTML=[['Profondeur des colonnes',pc],['Profondeur du pont',pc],['Profondeur des niches (en retrait)',pp],['Hauteur des niches',niche],['Dessous des niches',yN],['Lits, tête comprise',lit.w+' × '+lit.l],['Chevet (l × p × h)',[ch.w,ch.d,ch.h].join(' × ')],['Porte (l × h)',po.w+' × '+po.h],['Porte, distance au coin',po.x],['Fenêtre, hauteur',fe.h],['Fenêtre, hauteur d\'allège',fe.y]].map(a=>`<div><dt>${a[0]}</dt><dd>${a[1]} cm</dd></div>`).join('');
 
 /* ---------- 2D ---------- */
 const R=(x,y,w,h,f='#fff',e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="#3d1b2b" stroke-width="1.2" ${e}/>`;
@@ -96,7 +96,7 @@ $('el').innerHTML=s}
 s+=`<rect x="84" y="215" width="230" height="100" rx="50" fill="${B}" fill-opacity=".45"/>`+T(199,275,'Tapis, zone de jeu');
 lit.x.forEach(x=>{s+=R(x,0,lit.w,8,K)+R(x,8,lit.w,190,'#fff','rx="5"')+R(x+14,40,62,34,'#fbe9e6','rx="8"')+R(x,92,lit.w,106,B,'rx="5"')+T(x+45,150,'Lit 90 × 190')});
 s+=R(ch.x,0,ch.w,ch.d)+T(199,22,'Chevet');
-s+=`<rect x="70" y="0" width="258" height="${pp}" fill="${K}" fill-opacity=".18" stroke="#3d1b2b" stroke-dasharray="5 4"/>`+T(199,55,'Pont haut','d')+T(199,69,'prof. 35','d');
+s+=`<rect x="70" y="0" width="258" height="${pc}" fill="${K}" fill-opacity=".18" stroke="#3d1b2b" stroke-dasharray="5 4"/>`+T(199,65,'Pont haut','d')+T(199,79,'prof. '+pc,'d')+T(199,93,'niches '+pp,'d')+ln(70,pp,328,pp,'stroke-dasharray="2 3"');
 [0,328].forEach(x=>{s+=R(x,0,70,pc,F)+T(x+35,28,'Colonne')+T(x+35,43,'70 × '+pc)+`<path d="M${x} ${pc}v35a35 35 0 0 0 35-35a35 35 0 0 0 35 35v-35" fill="none" stroke="#3d1b2b" stroke-dasharray="3 3"/>`});
 s+=dh(0,L,-22,'398')+dv(0,P,-22,P)+dv(0,198,L+46,'198')+dv(198,P,L+46,(P-198)+' libres')+ln(323,198,L+46,198,'stroke-dasharray="2 3"')+dh(165,233,120,'68')+R(po.x,P-1,po.w,10,'#fffaf8')+`<path d="M${po.x} ${P}v${-po.w}a${po.w} ${po.w} 0 0 1 ${po.w} ${po.w}" fill="none" stroke="#3d1b2b" stroke-dasharray="3 3"/>`+R(po.x,P-po.w,4,po.w)+dh(po.x,po.x+po.w,P+28,'Porte '+po.w)
 +R(L-1,fe.z,10,fe.w,'#bfe0ea')+ln(L+4,fe.z,L+4,fe.z+fe.w)+dv(0,fe.z,L+24,fe.z)+dv(fe.z,fe.z+fe.w,L+24,'Fenêtre '+fe.w)+dv(fe.z+fe.w,P,L+24,P-fe.z-fe.w);
@@ -132,15 +132,15 @@ const mov=[];
 function shell(x,y,w,h,d,m='front',b='front'){const t=1.8;box(S,x,y,.2,t,h,d,m);box(S,x+w-t,y,.2,t,h,d,m);box(S,x+t,y,.2,w-2*t,t,d,m);box(S,x+t,y+h-t,.2,w-2*t,t,d,m);box(S,x+t,y+t,.3,w-2*t,h-2*t,1,b)}
 function door(x,y,w,h,z,left,kb,m='front'){const g=new THREE.Group();g.position.set(u(left?x:x+w),0,u(z));S.add(g);const o=left?0:-w;box(g,o+.2,y+.2,0,w-.4,h-.4,1.8,m);box(g,left?w-4:-w+3,kb,1.8,1,12,1.6,'brass');mov.push(t=>g.rotation.y=(left?-1:1)*t*1.5)}
 function drawer(x,y,w,h,z,d,out,m='front'){const g=new THREE.Group();S.add(g);box(g,x+.2,y+.2,z,w-.4,h-.4,1.8,m);box(g,x+3,y+3,z-d,w-6,1,d,'wood');box(g,x+3,y+3,z-d,1,h-10,d,'wood');box(g,x+w-4,y+3,z-d,1,h-10,d,'wood');box(g,x+3,y+3,z-d,w-6,h-10,1,'wood');soft(g,x+7,y+4,z-d+5,w-14,h*.4,d-10,'bed',2);box(g,x+w/2-8,y+h/2,z+1.8,16,1,1.6,'brass');mov.push(t=>g.position.z=u(out)*t)}
-mods.forEach((m,i)=>{const x=xs[i],end=i===0||i===6,d=end?pc:pp;
+mods.forEach((m,i)=>{const x=xs[i],end=i===0||i===6,d=i===3?pp:pc;
  if(i===3){shell(x,yU,m,20,d,'niche','niche');shell(x,yU+20,m,20,d,'niche','niche')}
  else{shell(x,yU,m,haut,d);door(x,yU,m,haut,d+.3,i<3?(i!==2):(i===5?false:i!==6),yU+4,end?'tintE':'front')}
- if(!end)shell(x,yN,m,niche,d,'niche','niche');
+ if(!end)shell(x,yN,m,niche,pp,'niche','niche');
  else{shell(x,bas,m,porte,d);door(x,bas,m/2,porte,d+.3,true,bas+66,'tint');door(x+m/2,bas,m/2,porte,d+.3,false,bas+66,'tint');
   box(S,x+m/2-.9,bas+2,2,1.8,porte-4,d-4,'front');box(S,x+3,bas+136,28,31,2,2,'brass');
-  ['bed','soft','teal','gold','plum'].forEach((c,k)=>soft(S,x+5+k*5.6,bas+60-k%2*14,10,4,74+k%2*14,40,c,1.5));
+  ['bed','soft','teal','gold','plum'].forEach((c,k)=>soft(S,x+5+k*5.6,bas+60-k%2*14,8,4,74+k%2*14,38,c,1.5));
   [36,72,108].forEach((h,k)=>{box(S,x+m/2+1,bas+h,2,m/2-3,1.8,d-5,'front');soft(S,x+m/2+5,bas+h+2,12,24,12+k*4,36,['gold','bed','teal'][k],2)});
-  shell(x,0,m,bas,d);box(S,x,0,d,m,pl,.6,'wood');drawer(x,pl,m,32,d+.3,50,34,'tintE');drawer(x,pl+32,m,32,d+.3,50,20,'tintE')}});
+  shell(x,0,m,bas,d);box(S,x,0,d,m,pl,.6,'wood');drawer(x,pl,m,32,d+.3,46,34,'tintE');drawer(x,pl+32,m,32,d+.3,46,20,'tintE')}});
 // décor des niches
 const bk=['soft','gold','teal','plum','bed','white'];
 [[1,6,7],[3,0,0],[5,14,6]].forEach(([i,o,n])=>{for(let k=0;k<n;k++)box(S,xs[i]+o+k*4,yN+1.8,8,3.4,17+(k*5)%7,17,bk[k%6])});
@@ -182,7 +182,7 @@ function go(n){cur=n;const [p,t]=views[n],T=new THREE.Vector3(...t),A=new THREE.
 $('views').innerHTML=Object.keys(views).map(n=>`<button>${n}</button>`).join('');$('views').onclick=e=>e.target.closest('button')&&go(e.target.textContent);
 C.addEventListener('change',()=>dirty=2);C.addEventListener('start',()=>{cur='';[...$('views').children].forEach(b=>b.setAttribute('aria-pressed',false))});
 $('pals').innerHTML=Object.entries(pals).map(([n,p])=>`<button data-n="${n}"><i style="background:${p.dot}"></i>${n}</button>`).join('');
-let pn,ou='col';
+let pn,ou='ext';
 function tint(){const p=pals[pn],e=document.documentElement.style;[['tint',ou==='col'],['tintC',ou!=='non'],['tintE',ou==='ext']].forEach(([k,on])=>{const c=on?p.bed:p.front;M[k].color.copy(col(c));e.setProperty('--'+k,c)});dirty=2;[...$('ou').querySelectorAll('button')].forEach(b=>b.setAttribute('aria-pressed',b.dataset.o===ou))}
 $('ou').onclick=e=>{const b=e.target.closest('button');if(b){ou=b.dataset.o;tint()}};
 function pal(n){for(const k of ['front','wall','soft','bed','niche'])M[k].color.copy(col(pals[n][k])),document.documentElement.style.setProperty('--'+k,pals[n][k]);pn=n;tint();dirty=2;[...$('pals').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===n))}
