@@ -42,7 +42,7 @@ ul{padding-left:20px;margin:16px 0 0}li{margin-bottom:10px}
 <header class="w"><h1>Deux lits sous un pont de rangement</h1>
 <p>Pièce de 3,98 × 3,52 m, 2,60 m sous plafond. Tout le mur du fond est meublé, d'après ton croquis.</p></header>
 <figure class="w sim"><img src="simulation.webp" width="1536" height="1024" alt="Simulation réaliste de la chambre : deux lits coffres à tête arrondie framboise sous un pont de rangement blanc et rose, chevet entre les lits, fenêtre à petits carreaux à droite">
-<figcaption>Simulation réaliste générée par IA, pour l'ambiance. Pour les dimensions, ce sont la vue 3D et les plans cotés qui comptent.</figcaption></figure>
+<figcaption>Simulation réaliste générée par IA, pour l'ambiance. Pour les dimensions et le modèle de la fenêtre, ce sont la vue 3D et les plans cotés qui comptent.</figcaption></figure>
 <div class="w"><h2 class="h3d">La chambre en 3D</h2></div>
 <div id="v"><p id="msg">Chargement de la vue 3D…</p></div>
 <div class="w bar">
@@ -62,9 +62,9 @@ ul{padding-left:20px;margin:16px 0 0}li{margin-bottom:10px}
 <section class="w end two" style="padding-top:0">
 <div><h2>Ce que j'ai choisi pour compléter</h2><p>Ces dimensions ne figurent pas sur le croquis.</p><dl id="as"></dl></div>
 <div><h2>À vérifier avant de commander</h2><ul>
-<li><b>Porte et fenêtre.</b> La largeur et la position de la fenêtre sont relevées sur place. Il reste à mesurer sa hauteur, la distance entre le sol et son bas, et les dimensions de la porte.</li>
+<li><b>Porte et fenêtre.</b> La largeur et la position de la fenêtre sont relevées sur place. Son modèle est celui de l'autre chambre : cadre en bois, trois battants à petits carreaux, panneau plein en haut. Sa hauteur et son bas sont estimés d'après la photo de cette autre chambre, il reste à les mesurer, avec les dimensions de la porte.</li>
 <li><b>La profondeur de la pièce.</b> Les cotes du mur de la fenêtre donnent 90 + 177 + 85 = 352 cm, contre 350 sur le premier croquis. J'ai retenu 352.</li>
-<li><b>La fenêtre et la colonne de droite.</b> La fenêtre commence à 90 cm du mur des meubles. Avec une colonne de 50 cm, les portes ouvertes s'arrêtent à 85 cm : il reste 5 cm de marge. Un store remplace le rideau, qui gênerait ces portes. La porte haute de 70 cm passe au-dessus de la fenêtre seulement si celle-ci s'arrête à 2,20 m du sol.</li>
+<li><b>La fenêtre et la colonne de droite.</b> La fenêtre commence à 90 cm du mur des meubles. Avec une colonne de 50 cm, les portes ouvertes s'arrêtent à 85 cm : il reste 5 cm de marge. Un store remplace le rideau, qui gênerait ces portes. La porte haute de 70 cm s'ouvre côté lits, car ouverte contre le mur elle toucherait le haut de la fenêtre.</li>
 <li><b>Le sens de la porte.</b> Je l'ai fait ouvrir vers la chambre, contre le mur de gauche. Elle s'arrête à 1,84 m des portes de la colonne ouvertes.</li>
 <li><b>Les interrupteurs.</b> Ils sont à 50 cm du sol, entre les deux lits. Le chevet s'arrête donc à 40 cm et la lampe devient une applique murale, pour les laisser dégagés. Vérifie si les 50 cm sont pris au centre de la plaque ou en bas.</li>
 <li><b>La hauteur de 1,50 m.</b> Je l'ai lue comme celle des portes : 40 + 150 + 70 cm de tiroirs et plinthe donnent bien 260 cm.</li>
@@ -86,9 +86,9 @@ const yU=H-haut,yN=yU-niche,lit={w:90,l:198,x:[75,233]},ch={w:50,d:40,h:40,x:174
 // lit coffre : socle, dessus du coffre, sommier, matelas, tête, panneaux, angle d'ouverture
 const lc={so:5,co:32,so2:4,ma:16,te:8,pn:1.8,a:40},A=lc.a*Math.PI/180,lm=lit.l-lc.te,ht=lc.co+lc.so2+lc.ma,av=(ht-lc.co+1)*Math.sin(A),hi=lc.co-lc.so-lc.pn,li=lit.w-2*lc.pn,Li=lm-2*lc.pn,ho=lc.co+lm*Math.sin(A)+(ht-lc.co)*Math.cos(A);
 // porte : mur opposé aux meubles, coin gauche du plan ; fenêtre : mur de droite, cotes relevées 90 + 177 + 85, 90 côté meubles
-const po={x:10,w:83,h:204},fe={z:90,w:177,y:95,h:125};
+const po={x:10,w:83,h:204},fe={z:90,w:177,y:86,h:158,pan:40};
 const $=i=>document.getElementById(i);
-$('as').innerHTML=[['Profondeur des colonnes',pc],['Profondeur du pont',pc],['Profondeur des 5 niches du bas (en retrait)',pp],['Hauteur des niches',niche],['Dessous des niches',yN],['Lits, tête comprise',lit.w+' × '+lit.l],['Chevet (l × p × h)',[ch.w,ch.d,ch.h].join(' × ')],['Porte (l × h)',po.w+' × '+po.h],['Porte, distance au coin',po.x],['Fenêtre, hauteur',fe.h],['Fenêtre, hauteur d\'allège',fe.y]].map(a=>`<div><dt>${a[0]}</dt><dd>${a[1]} cm</dd></div>`).join('');
+$('as').innerHTML=[['Profondeur des colonnes',pc],['Profondeur du pont',pc],['Profondeur des 5 niches du bas (en retrait)',pp],['Hauteur des niches',niche],['Dessous des niches',yN],['Lits, tête comprise',lit.w+' × '+lit.l],['Chevet (l × p × h)',[ch.w,ch.d,ch.h].join(' × ')],['Porte (l × h)',po.w+' × '+po.h],['Porte, distance au coin',po.x],['Fenêtre, hauteur estimée',fe.h],['Bas de la fenêtre, estimé',fe.y]].map(a=>`<div><dt>${a[0]}</dt><dd>${a[1]} cm</dd></div>`).join('');
 
 /* ---------- 2D ---------- */
 const R=(x,y,w,h,f='#fff',e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="#3d1b2b" stroke-width="1.2" ${e}/>`;
@@ -144,7 +144,7 @@ S.add(new THREE.HemisphereLight(0xffffff,0xf0d0c4,.62));
 const sun=new THREE.DirectionalLight(0xfff1e0,.62);sun.position.set(3.4,4.6,5.5);sun.target.position.set(1.99,.6,.8);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
 Object.assign(sun.shadow.camera,{left:-3.6,right:3.6,top:3.6,bottom:-3.6,near:.5,far:14});sun.shadow.bias=-.0006;sun.shadow.normalBias=.02;S.add(sun,sun.target);
 const pals={'Rose poudré':{front:'#fdf3ef',wall:'#f0c4bd',soft:'#c9647c',bed:'#eeb0ae',niche:'#dd9a97',dot:'#e79b9b'},'Lilas':{front:'#faf6fb',wall:'#d8cbe8',soft:'#8d6cae',bed:'#c9b4e0',niche:'#ab93c9',dot:'#ab93c9'},'Sauge et pêche':{front:'#fbf7ef',wall:'#c9d6c0',soft:'#e58f6b',bed:'#f6c6a8',niche:'#93ab88',dot:'#93ab88'}};
-const M={};for(const [k,c] of Object.entries({front:'#fff',wall:'#fff',soft:'#fff',bed:'#fff',niche:'#fff',tint:'#fff',tintC:'#fff',tintE:'#fff',side:'#f8ece7',white:'#ffffff',wood:'#d9b48c',floor:'#dcbd98',brass:'#c79a4b',gold:'#f1c768',plum:'#6d3a55',teal:'#6aa6a3',rug:'#fbe8e2'}))M[k]=new THREE.MeshStandardMaterial({color:col(c),roughness:.85});
+const M={};for(const [k,c] of Object.entries({front:'#fff',wall:'#fff',soft:'#fff',bed:'#fff',niche:'#fff',tint:'#fff',tintC:'#fff',tintE:'#fff',side:'#f8ece7',white:'#ffffff',wood:'#d9b48c',cadre:'#dcae8e',floor:'#dcbd98',brass:'#c79a4b',gold:'#f1c768',plum:'#6d3a55',teal:'#6aa6a3',rug:'#fbe8e2'}))M[k]=new THREE.MeshStandardMaterial({color:col(c),roughness:.85});
 const u=v=>v/100;
 function box(g,x,y,z,w,h,d,m){const b=new THREE.Mesh(new THREE.BoxGeometry(u(w),u(h),u(d)),M[m]);b.position.set(u(x+w/2),u(y+h/2),u(z+d/2));b.castShadow=b.receiveShadow=true;g.add(b);return b}
 function ext(g,sh,x,y,z,d,m,bev=0){const e=new THREE.ExtrudeGeometry(sh,{depth:u(d-2*bev),bevelEnabled:bev>0,bevelSize:u(bev),bevelThickness:u(bev),bevelSegments:4,curveSegments:24}),b=new THREE.Mesh(e,M[m]);b.position.set(u(x),u(y),u(z+bev));b.castShadow=b.receiveShadow=true;g.add(b);return b}
@@ -165,7 +165,7 @@ function door(x,y,w,h,z,left,kb,m='front'){const g=new THREE.Group();g.position.
 function drawer(x,y,w,h,z,d,out,m='front'){const g=new THREE.Group();S.add(g);box(g,x+.2,y+.2,z,w-.4,h-.4,1.8,m);box(g,x+3,y+3,z-d,w-6,1,d,'wood');box(g,x+3,y+3,z-d,1,h-10,d,'wood');box(g,x+w-4,y+3,z-d,1,h-10,d,'wood');box(g,x+3,y+3,z-d,w-6,h-10,1,'wood');soft(g,x+7,y+4,z-d+5,w-14,h*.4,d-10,'bed',2);box(g,x+w/2-8,y+h/2,z+1.8,16,1,1.6,'brass');mov.push(t=>g.position.z=u(out)*t)}
 mods.forEach((m,i)=>{const x=xs[i],end=i===0||i===6,d=pc;
  if(i===3){shell(x,yU,m,20,d,'niche','niche');shell(x,yU+20,m,20,d,'niche','niche')}
- else{shell(x,yU,m,haut,d);door(x,yU,m,haut,d+.3,i<3?(i!==2):(i===5?false:i!==6),yU+4,end?'tintE':'front')}
+ else{shell(x,yU,m,haut,d);door(x,yU,m,haut,d+.3,i<3?(i!==2):i!==5,yU+4,end?'tintE':'front')}
  if(!end)shell(x,yN,m,niche,pp,'niche','niche');
  else{shell(x,bas,m,porte,d);door(x,bas,m/2,porte,d+.3,true,bas+66,'tint');door(x+m/2,bas,m/2,porte,d+.3,false,bas+66,'tint');
   box(S,x+m/2-.9,bas+2,2,1.8,porte-4,d-4,'front');box(S,x+3,bas+136,28,31,2,2,'brass');
@@ -180,10 +180,11 @@ const bx=199;ball(S,bx,yN+9,18,8,'white',.95);ball(S,bx,yN+20,18,5.5,'white');[-
 for(let k=0;k<6;k++)box(S,177+k*4,yU+1.8,8,3.4,12+(k*3)%5,16,bk[(k+2)%6]);cyl(S,214,yU+1.8,18,4,8,'gold');soft(S,182,yU+21.8,8,34,13,22,'bed',2);
 // fenêtre, store et porte
 {const a=fe.z,b=fe.z+fe.w,y=fe.y,t=fe.y+fe.h,x=L-3;
-[[a,y,5,fe.h],[b-5,y,5,fe.h],[a,y,fe.w,5],[a,t-5,fe.w,5]].forEach(([z,yy,w,h])=>box(S,x,yy,z,4,h,w,'white').castShadow=false);
-[1,2,3,4].forEach(k=>box(S,x+1,y,a+k*fe.w/5-1.25,2,fe.h,2.5,'white').castShadow=false);[1,2].forEach(k=>box(S,x+1,y+k*fe.h/3-1.25,a,2,2.5,fe.w,'white').castShadow=false);
-box(S,L-8,y-3,a+1,8,3,fe.w-2,'white').castShadow=false;
-box(S,L-8,t-6,a+1,6,5.5,fe.w-2,'white').castShadow=false;[0,1,2].forEach(k=>box(S,L-6-k*.6,t-17-k*10,a+2,1.5+k*.6,12,fe.w-4,'bed').castShadow=false);
+const f=(z,yy,w,h,d=5,m='cadre')=>box(S,L-d+1,yy,z,d,h,w,m).castShadow=false,q=7;
+[[a,y,q,fe.h],[b-q,y,q,fe.h],[a,y,fe.w,q],[a,t-q,fe.w,q]].forEach(k=>f(...k,6));f(a+q,t-fe.pan,fe.w-2*q,fe.pan-q,3);
+const v=(fe.w-2*q)/3,hv=fe.h-fe.pan-q,y1=y+q;[0,1,2].forEach(k=>{const z=a+q+k*v;[[z,y1,5,hv],[z+v-5,y1,5,hv],[z,y1,v,5],[z,y1+hv-5,v,5],[z+v/2-1,y1,2,hv]].forEach(c=>f(...c,4));[1,2,3].forEach(n=>f(z,y1+n*hv/4-1,v,2,3.5))});
+// store relevé, replié sur le haut du panneau
+box(S,L-9,t-5,a+2,6,5,fe.w-4,'white').castShadow=false;[0,1].forEach(k=>box(S,L-8.5+k*.6,t-10-k*5,a+3,3,6,fe.w-6,'bed').castShadow=false);
 const e=po.x+po.w;[[po.x-5,0,5,po.h+5],[e,0,5,po.h+5],[po.x,po.h,po.w,5]].forEach(([xx,yy,w,h])=>box(S,xx,yy,P-2,w,h,4,'white').castShadow=false);
 const g=new THREE.Group();g.position.set(u(po.x),0,u(P-3));g.rotation.y=1.5;S.add(g);
 box(g,0,1,-4,po.w,po.h-1,4,'front');[[14,85],[112,78]].forEach(([yy,h])=>{box(g,14,yy,0,po.w-28,h,.8,'white');box(g,14,yy,-4.8,po.w-28,h,.8,'white')});[-9,0].forEach(z=>box(g,po.w-16,100,z,11,2,5,'brass'))}
